@@ -1,327 +1,454 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Tatsuki Yamamoto Portfolio — V17 Real Image Test</title>
 
 <!--
 ==============================================================================
-  EDIT GUIDE
+  PORTFOLIO HTML EDITING GUIDE
 ==============================================================================
-  このV17は、これまで決めた骨子を維持したまま実画像を試験配置した版です。
 
-  写真差し替え:
-    src="./portfolio_assets_v17/xxxxx.webp"
-  のxxxxxだけ変えればOKです。
+このファイルは、現在の見た目を保ったまま手作業で更新しやすいように
+コメントを多めに入れた編集用の基準版です。
 
-  PHOTOS:
-    任意比率の画像をそのまま <figure class="photo-item"> 内へ追加できます。
-    PCでは自動整列、スマホでは1枚ずつ元比率で表示します。
+【まず使う検索キーワード】
+  EDIT:HERO
+  EDIT:PROFILE
+  EDIT:EDUCATION
+  EDIT:HIGHLIGHTS
+  EDIT:HISTORY
+  EDIT:WORK-EXPERIENCE
+  EDIT:WORKS
+  EDIT:SKILLS
+  EDIT:PHOTOS
+  EDIT:CONTACT
+  EDIT:DIALOG
+  EDIT:JS
 
-  WORKS:
-    4:5固定カードのままです。
+【基本ルール】
+  1. 文章だけ直す場合
+     タグ <...> は触らず、その間の日本語・英語だけを書き換えます。
+
+  2. 行を増やす場合
+     近くにある「複製テンプレート」のコメントを参考に、
+     同じ class の要素をコピーして内容だけ変更します。
+
+  3. 写真を入れる場合
+     images フォルダをHTMLと同じ階層に作る想定です。
+     例:
+       portfolio.html
+       images/
+         profile.webp
+         works/
+           robotics.webp
+         photos/
+           event01.webp
+
+     JPG / PNG でも動きますが、公開時は WebP / AVIF を推奨します。
+
+  4. CSSを編集する場合
+     レスポンシブ設定は下部の @media(...) にあります。
+     PCだけ直したいときとスマホだけ直したいときを混同しないようにしてください。
+
+  5. data-dialog="xxxx" と <dialog id="xxxx"> は対になっています。
+     どちらか一方の名前だけ変えると「詳細を見る」が動かなくなります。
+
+【注意】
+  このコメント自体はブラウザには表示されません。
+  現在の表示・余白・サイズ・レスポンシブ構成はV14から変更していません。
 ==============================================================================
 -->
-
+<html lang="ja">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Tatsuki Yamamoto Portfolio — Content Prototype v9</title>
 <style>
+/* ==========================================================================
+   CSS INDEX
+   ==========================================================================
+   :root             色・ページ左右余白などの共通変数
+   HERO              一番上の表紙
+   GLOBAL SECTION    全セクション共通の見出し
+   PROFILE           プロフィール
+   EDUCATION         学歴
+   HIGHLIGHTS        主な実績
+   HISTORY           経歴
+   WORK              職歴
+   WORKS             制作・研究カード
+   SKILLS            スキル
+   PHOTOS            写真
+   CONTACT           連絡先
+   INTERACTION       hover / dialog / menu など
+   @media            PC幅制御・スマホ表示
+   ========================================================================== */
+
+/* EDIT:THEME
+   サイト全体の色を変更したい場合は、まずここを編集すると管理しやすいです。
+   --paper = 背景色、--ink = 文字色、--pad = 左右余白。 */
 :root{
-  --paper:#f4f0e8;
-  --ink:#111;
-  --muted:#716d66;
-  --line:rgba(17,17,17,.20);
-  --dark:#111;
-  --light:#fff;
-  --pad:clamp(24px,5.3vw,82px);
+  --paper:#f4f0e8; --ink:#111; --muted:#716d66; --line:rgba(17,17,17,.20);
+  --dark:#111; --light:#fff; --pad:clamp(24px,5.3vw,82px);
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;background:var(--paper)}
+*{box-sizing:border-box} html{scroll-behavior:smooth;background:var(--paper)}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Sans JP","Yu Gothic",sans-serif;letter-spacing:.02em}
-a{color:inherit;text-decoration:none}
-button{font:inherit;color:inherit}
-.page{overflow:hidden}
-.serif{font-family:"Noto Serif JP","Yu Mincho",Georgia,serif}
+a{color:inherit;text-decoration:none}.page{overflow:hidden}.serif{font-family:"Noto Serif JP","Yu Mincho",Georgia,serif}
 
-/* ==========================================================================
-   HERO
-   ========================================================================== */
+/* HERO */
 .hero{position:relative;min-height:100svh;background:#101010;color:#fff;overflow:hidden}
-.hero-photo{position:absolute;inset:0 0 34% 0;overflow:hidden;background:#111}
-.hero-photo>img{
-  position:absolute;inset:0;width:100%;height:100%;
-  object-fit:cover;object-position:center;
-  filter:brightness(.72) contrast(1.04);
-}
-.hero-photo:after{
-  content:"";position:absolute;inset:0;
-  background:linear-gradient(110deg,rgba(0,0,0,.10),rgba(0,0,0,.45));
-}
+.hero-photo{position:absolute;inset:0 0 34% 0;background:
+ linear-gradient(110deg,rgba(0,0,0,.18),rgba(0,0,0,.62)),
+ radial-gradient(circle at 21% 30%,#666 0 9%,transparent 9.4%),
+ radial-gradient(circle at 74% 28%,#424242 0 13%,transparent 13.4%),
+ radial-gradient(ellipse at 53% 78%,#2e2e2e 0 21%,transparent 21.5%),
+ linear-gradient(135deg,#181818,#343434 52%,#111)}
+/* EDIT:HERO-PHOTO
+   実写真を入れる場合は .hero-photo の中に
+     <img src="./images/hero.webp" alt="活動中の写真">
+   を1行追加してください。下のCSSで枠いっぱいに自動トリミングされます。 */
+.hero-photo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.hero-photo:before{content:"";position:absolute;z-index:1;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.68) 0%,rgba(0,0,0,.48) 38%,rgba(0,0,0,.12) 72%,transparent 100%)}
+.hero-photo:after{content:"";position:absolute;z-index:2;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.45) 0%,transparent 40%)}
 .hero-top{position:relative;z-index:5;display:flex;justify-content:space-between;padding:28px var(--pad)}
-.brand,.menu{font-size:11px;letter-spacing:.24em}
-.menu{appearance:none;background:transparent;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.6);padding:0 0 5px;cursor:pointer}
-.hero-copy{
-  position:absolute;z-index:5;left:var(--pad);top:22vh;max-width:680px;
-  font-size:clamp(20px,2.2vw,34px);font-weight:300;line-height:1.65
-}
-.hero-copy small{display:block;margin-top:18px;font-size:10px;letter-spacing:.22em;color:#d0d0d0}
-.hero-curve{position:absolute;z-index:3;left:0;right:0;bottom:0;height:47%;width:100%}
-.hero-curve path{fill:var(--paper)}
-.hero-curve .stroke{fill:none;stroke:rgba(17,17,17,.28);stroke-width:1.1;vector-effect:non-scaling-stroke}
-.hero-title{position:absolute;z-index:6;right:var(--pad);bottom:11vh;color:var(--ink);text-align:right}
-.hero-title .en{font:400 clamp(42px,6.7vw,104px)/.86 Georgia,serif;letter-spacing:.16em}
-.hero-title .jp{font-size:12px;letter-spacing:.18em;margin-top:11px}
-.scroll{position:absolute;z-index:6;left:var(--pad);bottom:6vh;color:#222;font-size:10px;letter-spacing:.23em}
+.brand,.menu{font-size:11px;letter-spacing:.24em}.menu{border-bottom:1px solid rgba(255,255,255,.6);padding-bottom:5px}
+.hero-copy{position:absolute;z-index:5;left:var(--pad);top:22vh;max-width:660px;font-size:clamp(20px,2.2vw,34px);font-weight:300;line-height:1.65;text-shadow:0 1px 3px rgba(0,0,0,.45),0 0 12px rgba(0,0,0,.15)}
+.hero-copy small{display:block;margin-top:18px;font-size:10px;letter-spacing:.22em;color:#bdbdbd}
+.hero-curve{position:absolute;z-index:3;left:0;right:0;bottom:0;height:47%;width:100%}.hero-curve path{fill:var(--paper)}.hero-curve .stroke{fill:none;stroke:rgba(17,17,17,.28);stroke-width:1.1;vector-effect:non-scaling-stroke}
+.hero-title{position:absolute;z-index:6;right:var(--pad);bottom:11vh;color:var(--ink);text-align:right}.hero-title .en{font:400 clamp(42px,6.7vw,104px)/.86 Georgia,serif;letter-spacing:.16em}.hero-title .jp{font-size:12px;letter-spacing:.18em;margin-top:11px}.scroll{position:absolute;z-index:6;left:var(--pad);bottom:6vh;color:#222;font-size:10px;letter-spacing:.23em}
 
-/* ==========================================================================
-   GLOBAL SECTION
-   ========================================================================== */
+/* GLOBAL SECTION */
 section{padding:118px var(--pad)}
 .section-head{display:grid;grid-template-columns:92px 1fr;align-items:end;gap:22px;margin-bottom:62px}
 .section-no{font:400 15px Georgia,serif;color:#87837a;padding-bottom:8px}
-.title-wrap{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}
-.title-en{font:400 clamp(46px,6.5vw,90px)/.82 Georgia,serif;letter-spacing:.015em}
-.title-jp{font-size:12px;letter-spacing:.18em;padding-bottom:7px;color:#5e5a53}
-.dark{background:var(--dark);color:#fff}
-.dark .title-jp,.dark .section-no{color:#989898}
+.title-wrap{display:flex;align-items:flex-end;gap:22px;flex-wrap:wrap}.title-en{font:400 clamp(46px,6.5vw,90px)/.82 Georgia,serif;letter-spacing:.015em}.title-jp{font-size:12px;letter-spacing:.18em;padding-bottom:7px;color:#5e5a53}
+.section-lead{max-width:760px;font-size:14px;line-height:2;color:#656159;margin:-30px 0 58px 114px}
+.dark{background:var(--dark);color:#fff}.dark .title-jp,.dark .section-no{color:#989898}.dark .section-lead{color:#a7a7a7}
 
 /* PROFILE */
-.profile-grid{
-  max-width:1120px;margin:auto;
-  display:grid;grid-template-columns:340px minmax(0,1fr);gap:86px;align-items:start
-}
-.portrait{aspect-ratio:4/5;position:relative;overflow:hidden;background:#c9c4bb}
-.portrait>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
-.kicker{font-size:10px;letter-spacing:.24em;color:#716d65}
-.name-lockup{
-  display:grid;grid-template-columns:max-content max-content;
-  grid-template-areas:"name alias" "roman .";
-  column-gap:20px;row-gap:7px;align-items:baseline;margin:12px 0 32px
-}
-.name{grid-area:name;font:400 clamp(48px,5.5vw,76px)/1 "Noto Serif JP","Yu Mincho",serif;margin:0}
-.alias{grid-area:alias;font:400 clamp(28px,3.2vw,42px)/1 "Noto Serif JP","Yu Mincho",serif;letter-spacing:.04em;white-space:nowrap}
-.roman{grid-area:roman;font-size:12px;letter-spacing:.18em;color:#6a665f;margin:0}
+.profile-grid{display:grid;grid-template-columns:minmax(280px,.82fr) 1.18fr;gap:clamp(48px,8vw,130px);align-items:start}
+/* EDIT:PROFILE-PHOTO
+   .portrait 内に <img src="./images/profile.webp" alt="山本 龍輝"> を追加するだけで
+   プレースホルダーが消えて実写真になります。 */
+.portrait>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.portrait:has(>img):after{display:none}
+.portrait{aspect-ratio:4/5;background:linear-gradient(145deg,#d8d3ca,#aaa69e);position:relative;overflow:hidden}.portrait:after{content:"PORTRAIT / PHOTO";position:absolute;inset:0;display:grid;place-items:center;color:#68645e;font-size:10px;letter-spacing:.24em;background:radial-gradient(circle at 52% 34%,#8e8b84 0 11%,transparent 11.4%),radial-gradient(ellipse at 50% 84%,#b1ada5 0 31%,transparent 31.4%)}
+.kicker{font-size:10px;letter-spacing:.24em;color:#716d65}.name-lockup{display:grid;grid-template-columns:max-content max-content;grid-template-areas:"name alias" "roman .";column-gap:20px;row-gap:7px;align-items:baseline;margin:12px 0 32px}.name{grid-area:name;font:400 clamp(48px,5.5vw,76px)/1 "Noto Serif JP","Yu Mincho",serif;margin:0}.alias-badge{grid-area:alias;display:inline-block;border:0;padding:0;font:400 clamp(28px,3.2vw,42px)/1 "Noto Serif JP","Yu Mincho",serif;letter-spacing:.04em;white-space:nowrap;color:#171717}.roman{grid-area:roman;font-size:12px;letter-spacing:.18em;color:#6a665f;margin:0}
 .intro{font-size:15px;line-height:2.05;color:#35322f;max-width:680px}
 .identity-grid{margin-top:44px;border-top:1px solid var(--line);display:grid;grid-template-columns:1fr 1fr}
-.info-card{padding:20px 0;border-bottom:1px solid var(--line)}
-.info-card:nth-child(odd){padding-right:25px}
-.info-card:nth-child(even){padding-left:25px;border-left:1px solid var(--line)}
-.info-label{font-size:9px;letter-spacing:.2em;color:#8a857d;margin-bottom:7px}
-.info-main{font-size:15px;line-height:1.7}
-.info-sub{font-size:11px;color:#7b766e;margin-top:3px;line-height:1.6}
+.info-card{padding:20px 0;border-bottom:1px solid var(--line)}.info-card:nth-child(odd){padding-right:25px}.info-card:nth-child(even){padding-left:25px;border-left:1px solid var(--line)}
+.info-label{font-size:9px;letter-spacing:.2em;color:#8a857d;margin-bottom:7px}.info-main{font-size:15px;line-height:1.7}.info-sub{font-size:11px;color:#7b766e;margin-top:3px;line-height:1.6}
+.inline-link{display:inline-flex;align-items:center;gap:7px;border-bottom:1px solid currentColor;padding-bottom:2px;transition:opacity .18s ease}.inline-link:hover{opacity:.55}
+.account-row{margin-top:25px;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}.account{display:flex;align-items:center;gap:12px;border:1px solid rgba(17,17,17,.6);padding:13px 14px;min-height:60px}.account-icon{width:31px;height:31px;border:1px solid #111;border-radius:50%;display:grid;place-items:center;font:600 11px Georgia,serif;flex:0 0 auto}.account small{display:block;font-size:8px;letter-spacing:.18em;color:#8a857d;margin-bottom:3px}.account strong{font-size:11px;letter-spacing:.04em;font-weight:500}
 
 /* EDUCATION */
-.edu-list{max-width:980px;margin:auto;border-top:1px solid var(--line)}
-.edu{display:grid;grid-template-columns:150px 1fr auto;gap:28px;padding:30px 0;border-bottom:1px solid var(--line)}
-.edu-year{font:400 25px Georgia,serif}
-.edu h3{font-size:18px;font-weight:500;margin:0 0 8px}
-.edu p{font-size:11px;color:#78736b;margin:0;letter-spacing:.06em}
-.edu-tag{font-size:9px;letter-spacing:.16em;border:1px solid var(--ink);padding:8px 10px}
+.edu-list{max-width:1000px;margin-left:auto;border-top:1px solid var(--line)}.edu{display:grid;grid-template-columns:150px 1fr auto;gap:28px;padding:30px 0;border-bottom:1px solid var(--line);align-items:start}.edu-year{font:400 25px Georgia,serif}.edu h3{font-size:18px;font-weight:500;margin:0 0 8px}.edu p{font-size:11px;color:#78736b;margin:0;letter-spacing:.06em}.edu-tag{font-size:9px;letter-spacing:.16em;border:1px solid var(--ink);padding:8px 10px}
 
 /* HIGHLIGHTS */
-.highlights{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #4a4a4a;border-bottom:1px solid #4a4a4a}
-.highlight{padding:50px 28px 54px;min-height:310px;border-right:1px solid #4a4a4a;display:flex;flex-direction:column;justify-content:space-between}
-.highlight:last-child{border-right:0}
-.highlight .big{font:400 clamp(78px,9vw,145px)/.78 Georgia,serif}
-.highlight small{display:block;color:#8f8f8f;font-size:8px;letter-spacing:.22em;margin-bottom:9px}
-.highlight .desc{font-size:13px;line-height:1.8}
+.highlights{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #4a4a4a;border-bottom:1px solid #4a4a4a}.highlight{padding:50px 28px 54px;min-height:310px;border-right:1px solid #4a4a4a;display:flex;flex-direction:column;justify-content:space-between}.highlight:last-child{border-right:0}.highlight .big{font:400 clamp(78px,9vw,145px)/.78 Georgia,serif}.highlight small{display:block;color:#8f8f8f;font-size:8px;letter-spacing:.22em;margin-bottom:9px}.highlight .desc{font-size:13px;line-height:1.8}
 
 /* HISTORY */
-.timeline{max-width:980px;margin:auto}
-.trow{display:grid;grid-template-columns:100px 26px 1fr;gap:18px;border-top:1px solid var(--line);padding:28px 0}
-.year{font:400 25px Georgia,serif}
-.dot{width:7px;height:7px;border-radius:50%;background:#111;margin-top:11px}
-.trow h3{margin:0 0 7px;font-size:16px;font-weight:500}
-.trow p{margin:0;color:#777168;font-size:11px;line-height:1.7}
-.more,.photo-button{
-  display:inline-flex;align-items:center;justify-content:center;
-  border:1.25px solid #111;min-width:270px;min-height:64px;
-  padding:18px 28px;font-size:11px;font-weight:500;letter-spacing:.16em;
-  background:transparent;cursor:pointer;transition:.18s
-}
-.more{margin-top:38px}
-.more:hover,.photo-button:hover{background:#111;color:#fff}
+.timeline{max-width:1050px;margin-left:auto}.trow{display:grid;grid-template-columns:100px 26px 1fr;gap:18px;border-top:1px solid var(--line);padding:28px 0}.year{font:400 25px Georgia,serif}.dot{width:7px;height:7px;border-radius:50%;background:#111;margin-top:11px}.trow h3{margin:0 0 7px;font-size:16px;font-weight:500}.trow p{margin:0;color:#777168;font-size:11px;line-height:1.7}.more{display:inline-flex;align-items:center;justify-content:center;gap:18px;margin-top:38px;border:1.25px solid #111;min-width:270px;min-height:64px;padding:18px 28px;font-size:11px;font-weight:500;letter-spacing:.16em;white-space:nowrap;transition:background .18s ease,color .18s ease}
+.more:hover{background:#111;color:#fff}
 
-/* WORK EXPERIENCE */
-.work-card{max-width:980px;margin:auto;border:1px solid #1d1d1d;padding:34px;display:grid;grid-template-columns:170px 1fr;gap:30px}
-.work-date{font:400 26px Georgia,serif}
-.work-main h3{font:400 32px "Noto Serif JP","Yu Mincho",serif;margin:0 0 10px}
-.work-main .role{font-size:11px;letter-spacing:.1em;color:#716c64}
-.work-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}
-.chip{border:1px solid #b1aba1;padding:8px 10px;font-size:9px;letter-spacing:.12em}
-.work-summary{margin:23px 0 0;font-size:12px;line-height:2;color:#5f5a53}
+/* WORK */
+.work-card{max-width:1050px;margin-left:auto;border:1px solid #1d1d1d;padding:34px;display:grid;grid-template-columns:170px 1fr;gap:30px;position:relative}.work-card:before{content:"01";position:absolute;right:20px;top:14px;font:400 42px Georgia,serif;color:#d1ccc2}.work-date{font:400 26px Georgia,serif}.work-main h3{font:400 32px "Noto Serif JP","Yu Mincho",serif;margin:0 0 10px}.work-main .role{font-size:11px;letter-spacing:.1em;color:#716c64}.work-tags{display:flex;gap:8px;flex-wrap:wrap;margin-top:24px}.chip{border:1px solid #b1aba1;padding:8px 10px;font-size:9px;letter-spacing:.12em}
+.work-summary{margin:23px 0 0;max-width:650px;font-size:12px;line-height:2;color:#5f5a53}
 
-/* ==========================================================================
-   WORKS — 4:5固定。V16から方針変更なし
-   ========================================================================== */
-.works{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
-.workshot{
-  appearance:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;
-  position:relative;width:100%;aspect-ratio:4/5;overflow:hidden;background:#bbb;
-  transition:transform .22s ease,filter .22s ease
-}
-.workshot:hover{transform:translateY(-4px);filter:brightness(.96)}
+/* WORKS
+   EDIT:WORKS-CSS
+   4枚のカードはPCで2列×2段、スマホで1列。
+   aspect-ratio:4/5 を変えると4枚すべての写真枠比率が変わります。 */
+.works{max-width:1180px;margin-left:auto;margin-right:auto;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+/* All four project cards use the same frame size and never overlap. */
+.workshot{position:relative;width:100%;aspect-ratio:4/5;background:linear-gradient(145deg,#d1cdc4,#8f8a83);overflow:hidden}
+.workshot:nth-child(3){margin-top:0;background:linear-gradient(145deg,#e5e0d5,#b6b0a6)}
+.workshot:nth-child(4){background:linear-gradient(145deg,#9d9890,#d5d0c7)}
+/* When real images are inserted, preserve the source image ratio and crop only the overflow. */
 .workshot>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;display:block}
-.caption{
-  position:absolute;z-index:2;left:0;right:0;bottom:0;padding:40px 20px 18px;color:#fff;
-  background:linear-gradient(transparent,rgba(0,0,0,.76))
-}
-.caption small{font-size:8px;letter-spacing:.17em}
-.caption h3{font:400 25px Georgia,serif;margin:5px 0}
-.detail-label{display:block;margin-top:9px;font-size:8px;letter-spacing:.18em;opacity:.8}
+.workshot:after{content:"PROJECT / RESEARCH PHOTO";position:absolute;inset:0;display:grid;place-items:center;font-size:9px;letter-spacing:.2em;color:rgba(0,0,0,.45);pointer-events:none}
+.workshot:has(>img):after{content:""}
+.caption{position:absolute;z-index:2;bottom:0;left:0;right:0;padding:18px 20px;color:#fff;background:linear-gradient(transparent,rgba(0,0,0,.72))}.caption small{font-size:8px;letter-spacing:.17em}.caption h3{font:400 25px Georgia,serif;margin:5px 0}
 
 /* SKILLS */
-.skill{max-width:980px;margin:auto;display:grid;grid-template-columns:1fr 2.2fr;gap:40px;border-top:1px solid var(--line);padding:30px 0}
-.skill h3{font:400 29px Georgia,serif;margin:0}
-.skill-items{display:flex;flex-wrap:wrap;gap:8px}
-.skill-items span{border:1px solid #bbb4a9;padding:8px 11px;font-size:10px}
+.skill{display:grid;grid-template-columns:1fr 2.2fr;gap:40px;border-top:1px solid var(--line);padding:30px 0}.skill h3{font:400 29px Georgia,serif;margin:0}.skill-items{display:flex;flex-wrap:wrap;gap:8px}.skill-items span{border:1px solid #bbb4a9;padding:8px 11px;font-size:10px;letter-spacing:.06em}
 
-/* ==========================================================================
-   PHOTOS — 任意比率 / Justified Gallery
-   ========================================================================== */
-.photo-wrap{max-width:1180px;margin:auto}
-.justified-gallery{--gallery-gap:12px;position:relative;width:100%;min-height:260px}
+/* PHOTOS
+   EDIT:PHOTOS-CSS
+   --------------------------------------------------------------------------
+   PHOTOSだけは固定アスペクト比を使いません。
+   実際の画像の naturalWidth / naturalHeight をJavaScriptで読み取り、
+   元画像を一切トリミングせず、各行が横幅いっぱいに整うよう自動配置します。
+
+   つまり:
+     縦写真  + 横写真 + 正方形 + パノラマ
+   のように比率が混在していても、その写真に合わせて枠の方が変形します。
+
+   PC      : Justified Gallery（各行の高さを自動計算）
+   スマホ  : 1枚ずつ元比率のまま縦積み
+   -------------------------------------------------------------------------- */
+.photo-wrap{max-width:1180px;margin-left:auto;margin-right:auto}
+
+/* JSが各写真の x / y / width / height を計算します。 */
+.justified-gallery{
+  --gallery-gap:12px;
+  position:relative;
+  width:100%;
+  min-height:260px;
+}
+
+/* 1枚の写真。サイズはJSがinline styleで設定します。 */
 .photo-item{
-  position:absolute;margin:0;overflow:hidden;background:#cec8be;
-  transition:left .2s ease,top .2s ease,width .2s ease,height .2s ease
+  position:absolute;
+  margin:0;
+  overflow:hidden;
+  background:linear-gradient(145deg,#c8c2b9,#969188);
+  transition:left .22s ease,top .22s ease,width .22s ease,height .22s ease;
 }
-.photo-item>img{width:100%;height:100%;display:block;object-fit:contain;background:#cec8be}
+
+/* 実写真は全体を表示。枠自体を写真比率に合わせるため基本的に余白もトリミングも発生しません。 */
+.photo-item>img,.photo-item>.gallery-media-button>img{
+  width:100%;
+  height:100%;
+  display:block;
+  object-fit:contain;
+  background:#d0cbc2;
+}
+.gallery-media-button{display:block;width:100%;height:100%;appearance:none;border:0;padding:0;background:transparent;cursor:zoom-in;overflow:hidden}
+
+/* 画像未挿入時の編集用プレースホルダー。 */
+.photo-item:not(:has(>img)):after{
+  content:"PHOTO";
+  position:absolute;
+  inset:0;
+  display:grid;
+  place-items:center;
+  font-size:9px;
+  letter-spacing:.25em;
+  color:#68635d;
+  pointer-events:none;
+}
+
+/* 任意。写真の上に短いキャプションを置きたい場合に使用できます。 */
 .photo-caption{
-  position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;
-  color:#fff;font-size:10px;background:linear-gradient(transparent,rgba(0,0,0,.66))
+  position:absolute;
+  left:0;right:0;bottom:0;
+  padding:32px 14px 12px;
+  color:#fff;
+  font-size:10px;
+  line-height:1.6;
+  background:linear-gradient(transparent,rgba(0,0,0,.66));
 }
+
+/* JS無効時も写真が読める最低限のフォールバック。 */
+.no-js .justified-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.no-js .photo-item{position:relative!important;left:auto!important;top:auto!important;width:auto!important;height:auto!important;aspect-ratio:4/3}
+.no-js .photo-item>img{object-fit:contain}
+
 .photo-foot{display:flex;justify-content:space-between;align-items:center;margin-top:28px;gap:36px}
 .photo-foot p{font-size:11px;line-height:1.8;color:#777168;max-width:620px}
+.photo-button{display:inline-flex;align-items:center;justify-content:center;border:1.25px solid #111;min-width:270px;min-height:64px;padding:18px 28px;font-size:11px;font-weight:500;letter-spacing:.16em;white-space:nowrap;transition:background .2s ease,color .2s ease,transform .2s ease}
+.photo-button:hover{background:#111;color:#fff;transform:translateY(-2px)}
 
 /* CONTACT */
-.contact-big{font:400 clamp(70px,11vw,170px)/.83 Georgia,serif;margin:15px auto 52px;max-width:1180px}
-.contact-cards{max-width:1180px;margin:auto;display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #4a4a4a;border-bottom:1px solid #4a4a4a}
-.contact-card{padding:25px;border-right:1px solid #4a4a4a;display:flex;gap:14px;align-items:center}
-.contact-card:last-child{border-right:0}
-.account-icon{width:31px;height:31px;border:1px solid currentColor;border-radius:50%;display:grid;place-items:center;font:600 11px Georgia,serif}
-.contact-card small{display:block;color:#8f8f8f;font-size:8px;letter-spacing:.17em}
-.contact-card strong{font-size:12px;font-weight:500}
+.contact-big{font:400 clamp(70px,11vw,170px)/.83 Georgia,serif;margin:15px 0 52px}.contact-cards{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #4a4a4a;border-bottom:1px solid #4a4a4a}.contact-card{padding:25px;border-right:1px solid #4a4a4a;display:flex;gap:14px;align-items:center}.contact-card:last-child{border-right:0}.contact-card .account-icon{border-color:#fff}.contact-card small{display:block;color:#8f8f8f;font-size:8px;letter-spacing:.17em}.contact-card strong{font-size:12px;font-weight:500}
 footer{background:#111;color:#777;display:flex;justify-content:space-between;padding:28px var(--pad);font-size:8px;letter-spacing:.16em}
 
-/* ==========================================================================
-   DIALOG
-   ========================================================================== */
+
+
+
+/* INTERACTION */
+button{font:inherit;color:inherit}
+.menu{appearance:none;background:transparent;color:#fff;border:0;border-bottom:1px solid rgba(255,255,255,.6);padding:0 0 5px;cursor:pointer}
+.scroll{transition:opacity .18s ease}.scroll:hover{opacity:.55}
+.workshot{appearance:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;width:100%;transition:transform .22s ease,filter .22s ease}
+.workshot:hover{transform:translateY(-4px);filter:brightness(.96)}
+.workshot:focus-visible,.more:focus-visible,.photo-button:focus-visible,.contact-card:focus-visible,.menu:focus-visible,.dialog-close:focus-visible,.nav-link:focus-visible,.detail-media-button:focus-visible,.gallery-media-button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.caption .detail-label{display:block;margin-top:10px;font:500 8px/1.4 "Noto Sans JP","Yu Gothic",sans-serif;letter-spacing:.18em;opacity:.78}
+.contact-card{transition:background .18s ease}.contact-card:hover{background:rgba(255,255,255,.07)}
+
+/* Native dialogs — used now so detail destinations work before final pages/content exist. */
 dialog{border:0;padding:0;background:transparent;color:var(--ink);max-width:none;max-height:none}
 dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
-.modal-shell{width:min(920px,calc(100vw - 40px));max-height:min(86svh,900px);overflow:auto;background:var(--paper);border:1px solid rgba(17,17,17,.35)}
-.modal-head{position:sticky;top:0;z-index:3;background:rgba(244,240,232,.96);display:flex;justify-content:space-between;align-items:center;padding:22px 26px;border-bottom:1px solid var(--line)}
+.modal-shell{width:min(920px,calc(100vw - 40px));max-height:min(86svh,900px);overflow:auto;background:var(--paper);border:1px solid rgba(17,17,17,.35);box-shadow:0 26px 80px rgba(0,0,0,.28)}
+.modal-head{position:sticky;top:0;z-index:3;background:rgba(244,240,232,.96);backdrop-filter:blur(8px);display:flex;justify-content:space-between;align-items:center;gap:20px;padding:22px 26px;border-bottom:1px solid var(--line)}
 .modal-kicker{font-size:9px;letter-spacing:.2em;color:var(--muted)}
-.modal-title{font:400 clamp(28px,4vw,48px)/1.05 Georgia,serif;margin:5px 0 0}
-.dialog-close{appearance:none;border:1px solid #111;background:transparent;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;font-size:20px}
-.modal-body{padding:30px 26px 34px}
-.modal-body>p{max-width:690px;font-size:13px;line-height:2;color:#5f5a53}
-.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}
-.detail-meta span{border:1px solid #b8b1a6;padding:8px 10px;font-size:9px;letter-spacing:.12em}
-.detail-media-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}
-.detail-media-grid figure{margin:0;background:#d0cbc2}
-.detail-media-grid img{display:block;width:100%;height:auto}
-.history-group{border-top:1px solid var(--line);padding-top:18px;margin-top:26px}
-.history-group h3{font:400 25px Georgia,serif;margin:0 0 14px}
-.history-group li{font-size:12px;line-height:1.8;padding:7px 0}
+.modal-title{font:400 clamp(28px,4vw,48px)/1.05 Georgia,"Noto Serif JP",serif;margin:5px 0 0}
+.dialog-close{appearance:none;border:1px solid #111;background:transparent;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;font-size:20px;flex:0 0 auto;transition:background .18s,color .18s}.dialog-close:hover{background:#111;color:#fff}
+.modal-body{padding:30px 26px 34px}.modal-body>p{max-width:690px;font-size:13px;line-height:2;color:#5f5a53}
+.detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.detail-meta span{border:1px solid #b8b1a6;padding:8px 10px;font-size:9px;letter-spacing:.12em}
+.detail-media-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.detail-media-grid figure{margin:0;background:#d0cbc2}.detail-media-button{display:block;width:100%;appearance:none;border:0;padding:0;background:transparent;cursor:zoom-in;overflow:hidden}.detail-media-grid img{display:block;width:100%;height:auto;transition:transform .24s ease}.detail-media-button:hover img{transform:scale(1.025)}
+.project-description{max-width:690px;margin:24px 0 22px;font-size:13px;line-height:2;color:#45413c}.project-description:empty{display:none}.project-description p{margin:0}
+.image-lightbox{width:min(1280px,calc(100vw - 32px))}.image-lightbox::backdrop{background:rgba(0,0,0,.88);backdrop-filter:blur(4px)}.image-lightbox-shell{position:relative;display:grid;place-items:center}.image-lightbox img{display:block;max-width:100%;max-height:88svh;object-fit:contain}.image-lightbox-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid #fff;background:rgba(17,17,17,.7);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}.image-lightbox-close:hover{background:#fff;color:#111}
+.detail-grid{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--line);margin-top:24px}.detail-grid>*{padding:15px 0;border-bottom:1px solid var(--line)}.detail-grid dt{font-size:9px;letter-spacing:.15em;color:var(--muted)}.detail-grid dd{margin:0;font-size:12px;line-height:1.8}
+.history-full{margin-top:12px}.history-full .trow{grid-template-columns:90px 20px 1fr}
+.history-groups{display:grid;gap:34px;margin-top:22px}.history-group{border-top:1px solid var(--line);padding-top:18px}.history-group h3{font:400 25px Georgia,"Noto Serif JP",serif;margin:0 0 16px}.history-group h3 small{font:400 10px "Noto Sans JP",sans-serif;letter-spacing:.13em;color:var(--muted);margin-left:10px}.history-group ul{list-style:none;padding:0;margin:0}.history-group li{padding:10px 0;border-bottom:1px solid rgba(17,17,17,.10);font-size:12px;line-height:1.85}.history-group li strong{font-weight:500}.history-group .subline{display:block;color:#746f67;font-size:11px;margin-top:2px}
+.modal-gallery .photo:nth-child(2n){aspect-ratio:1/1}.modal-gallery .photo:nth-child(3n){aspect-ratio:16/10}
+.pending-note{padding:18px;border:1px solid var(--line);font-size:12px;line-height:1.9;background:rgba(255,255,255,.24)}
 
-/* MENU */
-.nav-list{display:grid}
-.nav-link{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid var(--line)}
-.nav-en{font:400 23px Georgia,serif}
-.nav-no{font:400 13px Georgia,serif;color:#777}
-.nav-jp{font-size:10px;color:#777}
+/* Menu dialog */
+.menu-dialog .modal-shell{width:min(620px,calc(100vw - 40px));background:#111;color:#fff;border-color:#444}
+.menu-dialog .modal-head{background:rgba(17,17,17,.96);border-color:#444}.menu-dialog .modal-kicker{color:#8e8e8e}.menu-dialog .dialog-close{border-color:#fff;color:#fff}.menu-dialog .dialog-close:hover{background:#fff;color:#111}
+.nav-list{display:grid}.nav-link{display:grid;grid-template-columns:44px 1fr auto;gap:16px;align-items:center;padding:17px 0;border-bottom:1px solid #393939}.nav-link:first-child{border-top:1px solid #393939}.nav-no{font:400 13px Georgia,serif;color:#777}.nav-en{font:400 23px Georgia,serif}.nav-jp{font-size:10px;letter-spacing:.13em;color:#999}
+
+@media(max-width:800px){
+ .modal-shell{width:calc(100vw - 24px);max-height:88svh}.modal-head{padding:18px}.modal-body{padding:24px 18px}.detail-grid{grid-template-columns:1fr}.detail-grid dt{padding-bottom:4px;border-bottom:0}.detail-grid dd{padding-top:0}.nav-link{grid-template-columns:34px 1fr}.nav-jp{display:none}
+}
+
+/* DESKTOP WIDTH CONTROL — text/information sections stay readable on wide screens.
+   WORKS and PHOTOS both stay inside the editorial content width. */
+@media(min-width:1100px){
+  :root{--content-max:1180px;--reading-max:980px}
+
+  /* Section titles align to one centered editorial column. */
+  section > .section-head{max-width:var(--content-max);margin-left:auto;margin-right:auto}
+  section > .section-lead{max-width:760px;margin-left:max(114px, calc((100% - var(--content-max))/2 + 114px))}
+
+  /* Information-heavy areas: prevent left/right drift on 1440–4K displays. */
+  .profile-grid{max-width:1120px;margin-left:auto;margin-right:auto;grid-template-columns:340px minmax(0,1fr);gap:86px}
+  .profile-grid .intro{max-width:610px}
+  .edu-list{max-width:var(--reading-max);margin-left:auto;margin-right:auto}
+  .highlights{max-width:var(--content-max);margin-left:auto;margin-right:auto}
+  .timeline{max-width:var(--reading-max);margin-left:auto;margin-right:auto}
+  .work-card{max-width:var(--reading-max);margin-left:auto;margin-right:auto}
+  section:has(> .skill) > .skill{max-width:var(--reading-max);margin-left:auto;margin-right:auto}
+
+  /* Contact remains generous but does not stretch edge-to-edge. */
+  .dark .contact-big{max-width:var(--content-max);margin-left:auto;margin-right:auto}
+  .contact-cards{max-width:var(--content-max);margin-left:auto;margin-right:auto}
+
+  /* WORKS uses the same 1180px editorial width as PHOTOS; image frames keep a fixed 4:5 ratio. */
+}
 
 @media(min-width:1600px){
+  /* On very wide / 4K screens, typography should not scale endlessly. */
   .title-en{font-size:84px}
   .name{font-size:68px}
   .highlight .big{font-size:126px}
 }
+
 @media(max-width:800px){
-  .hero{min-height:86svh}
-  .hero-photo{bottom:39%}
-  .hero-copy{top:17vh;right:24px}
-  .hero-curve{height:49%}
-  .hero-title{right:24px;bottom:11vh}
-  .hero-title .en{font-size:43px;letter-spacing:.11em}
-  section{padding:80px 24px}
-  .section-head{grid-template-columns:55px 1fr;gap:12px}
-  .title-wrap{gap:11px}
-  .title-en{font-size:43px}
-  .profile-grid{grid-template-columns:1fr;gap:34px}
-  .portrait{max-width:75vw}
-  .name-lockup{grid-template-columns:1fr;grid-template-areas:"name" "roman" "alias";row-gap:6px}
-  .alias{font-size:24px}
-  .identity-grid{grid-template-columns:1fr}
-  .info-card:nth-child(even){padding-left:0;border-left:0}
-  .info-card:nth-child(odd){padding-right:0}
-  .edu{grid-template-columns:80px 1fr}
-  .edu-tag{display:none}
-  .highlights{grid-template-columns:1fr}
-  .highlight{border-right:0;border-bottom:1px solid #4a4a4a;min-height:220px}
-  .trow{grid-template-columns:65px 18px 1fr}
-  .work-card{grid-template-columns:1fr}
-  .works{grid-template-columns:1fr}
-  .skill{grid-template-columns:1fr;gap:16px}
-  .photo-foot{align-items:flex-start;flex-direction:column}
-  .photo-button,.more{width:100%;min-width:0}
-  .contact-cards{grid-template-columns:1fr}
-  .contact-card{border-right:0;border-bottom:1px solid #4a4a4a}
-  .detail-media-grid{grid-template-columns:1fr}
+ .hero{min-height:86svh}.hero-photo{bottom:39%}.hero-copy{top:17vh;right:24px}.hero-curve{height:49%}.hero-title{right:24px;bottom:11vh}.hero-title .en{font-size:43px;letter-spacing:.11em}
+ section{padding:80px 24px}.section-head{grid-template-columns:55px 1fr;gap:12px}.title-wrap{gap:11px}.title-en{font-size:43px}.title-jp{padding-bottom:3px}.section-lead{margin:-25px 0 42px 67px}
+ .profile-grid{grid-template-columns:1fr}.portrait{max-width:75vw}.identity-grid{grid-template-columns:1fr}.info-card:nth-child(even){padding-left:0;border-left:0}.info-card:nth-child(odd){padding-right:0}.account-row{grid-template-columns:1fr}
+ .edu{grid-template-columns:80px 1fr}.edu-tag{display:none}.highlights{grid-template-columns:1fr}.highlight{border-right:0;border-bottom:1px solid #4a4a4a;min-height:220px}.highlight:last-child{border-bottom:0}
+ .trow{grid-template-columns:65px 18px 1fr}.work-card{grid-template-columns:1fr}.works{grid-template-columns:1fr}.workshot,.workshot:nth-child(2),.workshot:nth-child(3),.workshot:nth-child(4){aspect-ratio:4/5;margin-top:0}.skill{grid-template-columns:1fr;gap:16px}
+ .photo-foot{align-items:flex-start;flex-direction:column}.photo-button,.more{width:100%;min-width:0;min-height:62px}.contact-cards{grid-template-columns:1fr}.contact-card{border-right:0;border-bottom:1px solid #4a4a4a}.contact-card:last-child{border-bottom:0}
 }
+
+@media(max-width:800px){
+  .name-lockup{
+    grid-template-columns:1fr;
+    grid-template-areas:"name" "roman" "alias";
+    row-gap:6px;
+    margin-bottom:32px;
+  }
+  .roman{margin-bottom:7px}
+  .alias-badge{font-size:24px;padding:0;font-weight:400}
+}
+
 @media(max-width:640px){
-  .justified-gallery{display:flex;flex-direction:column;gap:12px;min-height:0!important}
-  .photo-item{position:relative;left:auto!important;top:auto!important;width:100%!important;height:auto!important}
-  .photo-item>img{width:100%;height:auto;object-fit:contain}
+  /* EDIT:PHOTOS-MOBILE
+     スマホでは無理に横に詰めず、写真そのものの比率を最大限見せます。 */
+  .justified-gallery{
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+    min-height:0!important;
+  }
+  .photo-item{
+    position:relative;
+    left:auto!important;
+    top:auto!important;
+    width:100%!important;
+    height:auto!important;
+  }
+   .photo-item>img,.photo-item>.gallery-media-button>img{
+     width:100%;
+     height:auto;
+     object-fit:contain;
+   }
+   .photo-item>.gallery-media-button{height:auto}
+  .photo-item:not(:has(>img)){
+    aspect-ratio:var(--placeholder-ratio,4/3);
+  }
 }
+
 </style>
 </head>
-
 <body>
 <div class="page">
-
+<!-- ==================================================================
+     EDIT:HERO  表紙
+     ------------------------------------------------------------------
+     キャッチコピー、専門分野、最上部のブランド表記を編集する場所です。
+     写真を追加するときは .hero-photo のコメントを参照してください。
+     ================================================================== -->
 <header class="hero">
-  <div class="hero-photo">
-    <img src="./portfolio_assets_v17/hero.webp" alt="電子回路・マイコンの開発風景">
-  </div>
-  <div class="hero-top">
-    <div class="brand">TATSUKI YAMAMOTO / MENDAKO4DX</div>
-    <button class="menu" type="button" data-dialog="menu-dialog">MENU</button>
-  </div>
-  <div class="hero-copy">
-    ハードとソフトを横断する「総合知」で、<br>まだないものをつくる。
-    <small>AI / MACHINE LEARNING / HARDWARE / ROBOTICS</small>
-  </div>
-  <svg class="hero-curve" viewBox="0 0 1440 520" preserveAspectRatio="none">
-    <path d="M0 250 C150 250 170 92 382 92 L1440 92 L1440 520 L0 520 Z"></path>
-    <path class="stroke" d="M0 250 C150 250 170 92 382 92 L1440 92"></path>
-  </svg>
+  <!-- EDIT:HERO-PHOTO
+       現在は仮背景です。
+       実写真にする例:
+       <div class="hero-photo"><img src="./images/hero.webp" alt="活動中の写真"></div>
+  -->
+  <div class="hero-photo"><img src="./portfolio_assets_v17/hero.webp" alt="電子回路・マイコンの開発風景"></div>
+  <div class="hero-top"><div class="brand">TATSUKI YAMAMOTO / MENDAKO4DX</div><button type="button" class="menu" data-dialog="menu-dialog" aria-haspopup="dialog">MENU</button></div>
+  <!-- EDIT:HERO-COPY
+       <br> を入れた位置で改行します。<small>...</small> は専門分野の小さい文字です。 -->
+  <div class="hero-copy">ハードとソフトを横断する「総合知」で、<br>まだないものをつくる。<small>AI / MACHINE LEARNING / HARDWARE / ROBOTICS</small></div>
+  <svg class="hero-curve" viewBox="0 0 1440 520" preserveAspectRatio="none" aria-hidden="true"><path d="M0 250 C150 250 170 92 382 92 L1440 92 L1440 520 L0 520 Z"></path><path class="stroke" d="M0 250 C150 250 170 92 382 92 L1440 92"></path></svg>
   <div class="hero-title"><div class="en">PORTFOLIO</div><div class="jp">ポートフォリオ</div></div>
   <a class="scroll" href="#profile">SCROLL ↓</a>
 </header>
 
 <main>
-
+<!-- ==================================================================
+     EDIT:PROFILE  プロフィール
+     ================================================================== -->
 <section id="profile">
   <div class="section-head"><div class="section-no">01</div><div class="title-wrap"><div class="title-en">PROFILE</div><div class="title-jp">プロフィール</div></div></div>
   <div class="profile-grid">
+    <!-- EDIT:PROFILE-PHOTO
+         実写真にする場合:
+         <div class="portrait"><img src="./images/profile.webp" alt="山本 龍輝"></div>
+         object-position をCSSで変えると顔の位置を上下左右に調整できます。
+    -->
     <div class="portrait"><img src="./portfolio_assets_v17/profile.webp" alt="山本 龍輝"></div>
     <div>
+      <!-- EDIT:PROFILE-NAME
+           肩書き、氏名、通り名、英字氏名。
+           name-lockup の並びはPCとスマホで自動的に切り替わります。 -->
       <div class="kicker">ENGINEER / RESEARCHER / MAKER</div>
-      <div class="name-lockup">
-        <div class="name">山本 龍輝</div>
-        <div class="alias">MENDAKO4DX</div>
-        <div class="roman">TATSUKI YAMAMOTO</div>
-      </div>
-      <div class="intro">
-        小学生の頃から、研究やものづくり、発表、コンテストなど幅広い活動に取り組んできました。世界大会への出場や多くの研究活動を通じて、ハードウェアから機械学習・LLMまで分野を横断して開発してきました。現在はLLM・機械学習を用いたソフトウェア開発にも携わっています。異なる分野で得た知識を組み合わせ、課題に応じて応用できる「総合知」を強みとしています。
-      </div>
+      <div class="name-lockup"><div class="name">山本 龍輝</div><div class="alias-badge">MENDAKO4DX</div><div class="roman">TATSUKI YAMAMOTO</div></div>
+      <!-- EDIT:PROFILE-TEXT
+           自己紹介本文。タグを残して文章だけ変更すればレイアウトは維持されます。 -->
+      <div class="intro">小学生の頃から、研究やものづくり、発表、コンテストなど幅広い活動に取り組んできました。世界大会への出場や多くの研究活動を通じて、ハードウェアから機械学習・LLMまで分野を横断して開発してきました。現在はLLM・機械学習を用いたソフトウェア開発にも携わっています。異なる分野で得た知識を組み合わせ、課題に応じて応用できる「総合知」を強みとしています。</div>
+      <!-- EDIT:PROFILE-INFO
+           生年・所属のカード。
+           項目を増やしたい場合は .info-card を1個コピーしてください。
+           例:
+           <div class="info-card">
+             <div class="info-label">LABEL / 日本語</div>
+             <div class="info-main">内容</div>
+           </div>
+      -->
       <div class="identity-grid">
         <div class="info-card"><div class="info-label">BIRTH / 生年</div><div class="info-main">2007年生まれ</div></div>
-        <div class="info-card"><div class="info-label">AFFILIATION / 所属</div><div class="info-main">開発者集団 Noa.h</div><div class="info-sub"><a href="https://x.com/Noadoth?s=20" target="_blank" rel="noopener">Noa.h ↗</a></div></div>
+        <div class="info-card"><div class="info-label">AFFILIATION / 所属</div><div class="info-main">開発者集団 Noa.h</div><div class="info-sub"><a class="inline-link" href="https://x.com/Noadoth?s=20" target="_blank" rel="noopener noreferrer">Noa.h ↗</a></div></div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- ==================================================================
+     EDIT:EDUCATION  学歴
+     ------------------------------------------------------------------
+     学歴を1件追加する場合は既存の .edu をコピーします。
+     例:
+       <div class="edu">
+         <div class="edu-year">20XX - 20XX</div>
+         <div>
+           <h3>学校名</h3>
+           <p>ENGLISH NAME</p>
+         </div>
+         <div class="edu-tag">GRADUATED</div>
+       </div>
+     ================================================================== -->
 <section id="education">
   <div class="section-head"><div class="section-no">02</div><div class="title-wrap"><div class="title-en">EDUCATION</div><div class="title-jp">学歴</div></div></div>
   <div class="edu-list">
@@ -330,6 +457,13 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
   </div>
 </section>
 
+<!-- ==================================================================
+     EDIT:HIGHLIGHTS  特に見せたい実績3件
+     ------------------------------------------------------------------
+     .highlight をコピーすれば件数は増やせますが、
+     現デザインは3件で最もバランスが取れる想定です。
+     .big = 大きな数字・記号、small = 大会名、本文 = 結果。
+     ================================================================== -->
 <section id="highlights" class="dark">
   <div class="section-head"><div class="section-no">03</div><div class="title-wrap"><div class="title-en">HIGHLIGHTS</div><div class="title-jp">主な実績</div></div></div>
   <div class="highlights">
@@ -339,75 +473,144 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
   </div>
 </section>
 
+<!-- ==================================================================
+     EDIT:HISTORY  トップページに見せる主要経歴
+     ------------------------------------------------------------------
+     1行追加する場合は .trow をコピーしてください。
+
+     同じ年の2件目以降:
+       <div class="year"></div>
+     と空欄にすると、年表示を重複させず現在の見た目になります。
+
+     行テンプレート:
+       <div class="trow">
+         <div class="year">20XX</div>
+         <div class="dot"></div>
+         <div><h3>大会・活動名</h3><p>結果・説明</p></div>
+       </div>
+     ================================================================== -->
 <section id="history">
   <div class="section-head"><div class="section-no">04</div><div class="title-wrap"><div class="title-en">HISTORY</div><div class="title-jp">経歴・受賞</div></div></div>
   <div class="timeline">
-    <div class="trow"><div class="year">2026</div><div class="dot"></div><div><h3>RCJ 2026 Vision in Incheon</h3><p>世界総合7位</p></div></div>
-    <div class="trow"><div class="year"></div><div class="dot"></div><div><h3>RCJJ 2026 Aichi（ジャパンオープン）SWO</h3><p>日本1位 / 優秀プレゼンテーション賞</p></div></div>
-    <div class="trow"><div class="year">2025</div><div class="dot"></div><div><h3>MOC 2025（微小光学国際会議）</h3><p>Excellent Poster Award</p></div></div>
-    <div class="trow"><div class="year"></div><div class="dot"></div><div><h3>RCJJ 2025 Nagoya（ジャパンオープン）SWO</h3><p>総合2位（国内1位） / CKD賞 / RSJ賞</p></div></div>
-    <div class="trow"><div class="year">2024</div><div class="dot"></div><div><h3>RCJ 2024 WSO in Eindhoven</h3><p>世界総合15位</p></div></div>
-    <button type="button" class="more" data-dialog="history-dialog">MORE HISTORY / すべて見る →</button>
+    <div class="trow"><div class="year">2026</div><div class="dot"></div><div><h3>RCJ 2026 Vision in Incheon</h3><p>RoboCup Junior / ロボカップジュニア — 世界総合7位</p></div></div>
+    <div class="trow"><div class="year"></div><div class="dot"></div><div><h3>RCJJ 2026 Aichi（ジャパンオープン）SWO</h3><p>RoboCup Junior Japan / ロボカップジュニアジャパン — 日本1位 / 優秀プレゼンテーション賞</p></div></div>
+    <div class="trow"><div class="year">2025</div><div class="dot"></div><div><h3>MOC 2025（微小光学国際会議）</h3><p>Excellent Poster Award — 「機械学習を用いた単眼カメラによる距離推定」</p></div></div>
+    <div class="trow"><div class="year"></div><div class="dot"></div><div><h3>PILLAR 2025 さんだチャレンジャーズアワード</h3><p></p></div></div>
+    <div class="trow"><div class="year"></div><div class="dot"></div><div><h3>学生科学賞 県教育長賞</h3><p>「タマキビガイの行動研究」</p></div></div>
+    <div class="trow"><div class="year"></div><div class="dot"></div><div><h3>RCJJ 2025 Nagoya（ジャパンオープン）SWO</h3><p>総合2位（国内1位） / CKD賞（プラチナスポンサー賞） / RSJ賞（日本ロボット学会賞）</p></div></div>
+    <div class="trow"><div class="year">2024</div><div class="dot"></div><div><h3>RCJ 2024 WSO in Eindhoven</h3><p>RoboCup Junior / ロボカップジュニア — 世界総合15位</p></div></div>
+    <div class="trow"><div class="year"></div><div class="dot"></div><div><h3>RCJJ 2024 Nagoya（ジャパンオープン）WSO</h3><p>RoboCup Junior Japan / ロボカップジュニアジャパン — 国内2位</p></div></div>
+    <!-- EDIT:HISTORY-BUTTON
+         data-dialog="history-dialog" は下部の <dialog id="history-dialog"> と対応します。 -->
+    <button type="button" class="more" data-dialog="history-dialog">MORE HISTORY / すべて見る <span>→</span></button>
   </div>
 </section>
 
+<!-- ==================================================================
+     EDIT:WORK-EXPERIENCE  職歴
+     ------------------------------------------------------------------
+     会社を追加する場合は .work-card 全体をコピーします。
+     .chip は技術・担当分野のタグなので、spanを増減できます。
+     ================================================================== -->
 <section id="work-experience">
   <div class="section-head"><div class="section-no">05</div><div class="title-wrap"><div class="title-en">WORK EXPERIENCE</div><div class="title-jp">職歴</div></div></div>
-  <div class="work-card">
-    <div class="work-date">2026.05 -</div>
-    <div class="work-main">
-      <h3>株式会社Mediest</h3>
-      <div class="role">アルバイト / DEVELOPMENT</div>
-      <div class="work-tags"><span class="chip">LLM</span><span class="chip">機械学習</span><span class="chip">ソフトウェア開発</span></div>
-      <p class="work-summary">ローカルLLMを活用したソフトウェア開発に従事。根幹技術の調査・選定・開発、モデル学習、実装を担当しています。</p>
-    </div>
-  </div>
+  <div class="work-card"><div class="work-date">2026.05 -</div><div class="work-main"><h3>株式会社Mediest</h3><div class="role">アルバイト / DEVELOPMENT</div><div class="work-tags"><span class="chip">LLM</span><span class="chip">機械学習</span><span class="chip">ソフトウェア開発</span></div><p class="work-summary">ローカルLLMを活用したソフトウェア開発に従事。根幹技術の調査・選定・開発、モデル学習、実装を担当しています。</p></div></div>
 </section>
 
+<!-- ==================================================================
+     EDIT:WORKS  制作・研究
+     ------------------------------------------------------------------
+     4枚はすべて同じ大きさです。
+
+     【写真の追加方法】
+     各 <button class="workshot" ...> の直後に次の1行を追加:
+       <img src="./images/works/robotics.webp" alt="Robotics Project">
+
+     例:
+       <button ...>
+         <img src="./images/works/robotics.webp" alt="Robotics Project">
+         <div class="caption">...</div>
+       </button>
+
+     【カードを増やす場合】
+     button.workshot を丸ごと複製し、
+       data-dialog="work-xxxxx"
+     と
+       <dialog id="work-xxxxx">
+     を同じ名前で新規作成してください。
+     ================================================================== -->
 <section id="works">
   <div class="section-head"><div class="section-no">06</div><div class="title-wrap"><div class="title-en">WORKS</div><div class="title-jp">制作・研究</div></div></div>
   <div class="works">
-
-    <!-- EDIT: WORKS 1枚目がカード。2枚目は詳細モーダルへ -->
-    <button type="button" class="workshot" data-dialog="work-robotics">
-      <img src="./portfolio_assets_v17/works_robotics_main.webp" alt="RoboCup競技ロボット">
-      <div class="caption"><small>ROBOTICS / HARDWARE</small><h3>Robotics Project</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div>
-    </button>
-
-    <button type="button" class="workshot" data-dialog="work-ai">
-      <img src="./portfolio_assets_v17/works_ai_main.webp" alt="AI・機械学習プロジェクト">
-      <div class="caption"><small>AI / MACHINE LEARNING</small><h3>AI Project</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div>
-    </button>
-
-    <button type="button" class="workshot" data-dialog="work-research">
-      <img src="./portfolio_assets_v17/works_research_main.webp" alt="研究発表・受賞">
-      <div class="caption"><small>RESEARCH</small><h3>Research Work</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div>
-    </button>
-
-    <button type="button" class="workshot" data-dialog="work-other">
-      <img src="./portfolio_assets_v17/works_other_main.webp" alt="その他の活動">
-      <div class="caption"><small>OTHER</small><h3>Other Works</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div>
-    </button>
-
+    <!-- EDIT:WORKS-01  Robotics Project
+         写真を追加する場合は、このbutton内のcaptionより前に <img> を追加。 -->
+    <button type="button" class="workshot" data-dialog="work-robotics" aria-label="Robotics Project の詳細を見る"><img src="./portfolio_assets_v17/works_robotics_main.webp" alt="RoboCup競技ロボット"><div class="caption"><small>ROBOTICS / HARDWARE</small><h3>Robotics Project</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div></button>
+    <!-- EDIT:WORKS-02  AI Project -->
+    <button type="button" class="workshot" data-dialog="work-ai" aria-label="AI Project の詳細を見る"><img src="./portfolio_assets_v17/works_ai_detail.webp" alt="VR空間のキャラクターとAIチャット画面"><div class="caption"><small>AI / MACHINE LEARNING</small><h3>AI Project</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div></button>
+    <!-- EDIT:WORKS-03  Research Work -->
+    <button type="button" class="workshot" data-dialog="work-research" aria-label="Research Work の詳細を見る"><img src="./portfolio_assets_v17/works_research_main.webp" alt="研究発表・受賞"><div class="caption"><small>RESEARCH</small><h3>Research Work</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div></button>
+    <!-- EDIT:WORKS-04  Other Works -->
+    <button type="button" class="workshot" data-dialog="work-other" aria-label="Other Works の詳細を見る"><img src="./portfolio_assets_v17/works_other_main.webp" alt="その他の活動"><div class="caption"><small>OTHER</small><h3>Other Works</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div></button>
   </div>
 </section>
 
+<!-- ==================================================================
+     EDIT:SKILLS  スキル
+     ------------------------------------------------------------------
+     スキルを1つ増やす:
+       <span>新しいスキル</span>
+     カテゴリを増やす:
+       <div class="skill">
+         <h3>Category</h3>
+         <div class="skill-items"><span>Skill</span></div>
+       </div>
+     ================================================================== -->
 <section id="skills">
   <div class="section-head"><div class="section-no">07</div><div class="title-wrap"><div class="title-en">SKILLS</div><div class="title-jp">スキル</div></div></div>
   <div class="skill"><h3>Software / AI</h3><div class="skill-items"><span>Python</span><span>Rust</span><span>C++</span><span>LLM</span><span>機械学習</span></div></div>
   <div class="skill"><h3>Hardware</h3><div class="skill-items"><span>Fusion 360</span><span>ハードウェア設計</span><span>回路設計</span></div></div>
 </section>
 
+<!-- ==================================================================
+     EDIT:PHOTOS  写真
+     ------------------------------------------------------------------
+     PHOTOSは「写真を決められた枠へ切り抜く」方式ではありません。
+
+     写真を選んだら、その画像をそのまま <img> として追加してください。
+     JavaScriptが画像本来の縦横比を読み取り、PCでは各行の高さと横幅を
+     自動計算して整列します。スマホでは元比率のまま1枚ずつ表示します。
+
+     そのため、縦・横・正方形・パノラマなどが混在しても、
+     事前に写真を特定比率へトリミングする必要はありません。
+
+     詳しい追加例は section 内の EDIT:PHOTOS-GALLERY を参照してください。
+     ================================================================== -->
 <section id="photos">
   <div class="section-head"><div class="section-no">08</div><div class="title-wrap"><div class="title-en">PHOTOS</div><div class="title-jp">写真</div></div></div>
-
   <div class="photo-wrap">
+    <!-- EDIT:PHOTOS-GALLERY
+         =====================================================================
+         写真は「枠に合わせて加工」する必要がありません。
+         選んだ画像をそのまま追加してください。
 
-    <!--
-      EDIT:PHOTOS
-      この4枚はトップ表示用。
-      縦横比指定は不要です。画像そのものの比率で自動配置されます。
-    -->
+         追加例:
+           <figure class="photo-item">
+             <img src="./images/photos/event01.webp" alt="RoboCup世界大会">
+           </figure>
+
+         キャプションも付ける場合:
+           <figure class="photo-item">
+             <img src="./images/photos/event01.webp" alt="RoboCup世界大会">
+             <figcaption class="photo-caption">RoboCup 2026 / Incheon</figcaption>
+           </figure>
+
+         ★ width / height / aspect-ratio の指定は不要です。
+         ★ JSが画像本来の縦横比を取得して自動整列します。
+         ★ 写真を増やす場合は figure.photo-item をコピーするだけです。
+
+         下の4個は画像をまだ入れていない状態のプレビュー用です。
+         data-ratio はプレースホルダー専用で、実画像を入れたら無視されます。
+         ===================================================================== -->
     <div class="justified-gallery" data-justified-gallery data-row-height="285">
       <figure class="photo-item"><img src="./portfolio_assets_v17/photo_01.webp" alt="活動写真"></figure>
       <figure class="photo-item"><img src="./portfolio_assets_v17/photo_03.webp" alt="活動写真"></figure>
@@ -415,39 +618,50 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
       <figure class="photo-item"><img src="./portfolio_assets_v17/photo_07.webp" alt="活動写真"></figure>
     </div>
 
-    <div class="photo-foot">
-      <p>大会、研究発表、展示、制作風景など、これまでの活動を写真で紹介します。</p>
-      <button type="button" class="photo-button" data-dialog="photos-dialog">VIEW ALL PHOTOS / すべて見る →</button>
-    </div>
+    <!-- EDIT:PHOTOS-TEXT  写真セクションの説明文 -->
+    <div class="photo-foot"><p>大会、研究発表、展示、制作風景など、一部の活動を写真で紹介します。</p><button type="button" class="photo-button" data-dialog="photos-dialog">VIEW ALL PHOTOS / すべて見る →</button></div>
   </div>
 </section>
 
+<!-- ==================================================================
+     EDIT:CONTACT  連絡先
+     ------------------------------------------------------------------
+     href="..." がクリック先URLです。
+     表示名を変える場合は <strong>...</strong> の中身を変更します。
+     target="_blank" は別タブで開く指定です。
+     ================================================================== -->
 <section id="contact" class="dark">
   <div class="section-head"><div class="section-no">09</div><div class="title-wrap"><div class="title-en">CONTACT</div><div class="title-jp">連絡先</div></div></div>
   <div class="contact-big">LET'S<br>TALK.</div>
   <div class="contact-cards">
-    <a href="https://x.com/MENDAKO4DX" target="_blank" rel="noopener" class="contact-card"><span class="account-icon">X</span><span><small>X ACCOUNT ↗</small><strong>@MENDAKO4DX</strong></span></a>
-    <a href="https://github.com/MENDAKO4DX" target="_blank" rel="noopener" class="contact-card"><span class="account-icon">GH</span><span><small>GITHUB ↗</small><strong>MENDAKO4DX</strong></span></a>
-    <a href="https://www.linkedin.com/in/%E9%BE%8D%E8%BC%9D-%E5%B1%B1%E6%9C%AC-b8317841a/" target="_blank" rel="noopener" class="contact-card"><span class="account-icon">in</span><span><small>LINKEDIN ↗</small><strong>山本 龍輝</strong></span></a>
+    <a href="https://x.com/MENDAKO4DX" target="_blank" rel="noopener noreferrer" class="contact-card"><span class="account-icon">X</span><span><small>X ACCOUNT ↗</small><strong>@MENDAKO4DX</strong></span></a>
+    <a href="https://github.com/MENDAKO4DX" target="_blank" rel="noopener noreferrer" class="contact-card"><span class="account-icon">GH</span><span><small>GITHUB ↗</small><strong>MENDAKO4DX</strong></span></a>
+    <a href="https://www.linkedin.com/in/%E9%BE%8D%E8%BC%9D-%E5%B1%B1%E6%9C%AC-b8317841a/" target="_blank" rel="noopener noreferrer" class="contact-card"><span class="account-icon">in</span><span><small>LINKEDIN ↗</small><strong>山本 龍輝</strong></span></a>
   </div>
 </section>
-
 </main>
-
-<footer><span>© 2026 TATSUKI YAMAMOTO</span><span>REAL IMAGE TEST / V17</span></footer>
+<footer><span>© 2026 TATSUKI YAMAMOTO</span><span>PORTFOLIO CONTENT MOCKUP / V14</span></footer>
 </div>
 
+
+<!-- ==================================================================
+     EDIT:DIALOG-MENU
+     メニュー項目。href="#profile" の #以降は各sectionの id と対応します。
+     セクションを増やしたときだけ、このメニューにも項目を追加してください。
+     ================================================================== -->
 <!-- MENU -->
-<dialog id="menu-dialog">
+<dialog id="menu-dialog" class="menu-dialog">
   <div class="modal-shell">
-    <div class="modal-head"><div><div class="modal-kicker">NAVIGATION</div><div class="modal-title">MENU</div></div><button class="dialog-close" data-close>×</button></div>
+    <div class="modal-head"><div><div class="modal-kicker">NAVIGATION</div><div class="modal-title">MENU</div></div><button type="button" class="dialog-close" data-close aria-label="メニューを閉じる">×</button></div>
     <div class="modal-body">
-      <nav class="nav-list">
+      <nav class="nav-list" aria-label="ページ内ナビゲーション">
         <a class="nav-link" href="#profile"><span class="nav-no">01</span><span class="nav-en">PROFILE</span><span class="nav-jp">プロフィール</span></a>
         <a class="nav-link" href="#education"><span class="nav-no">02</span><span class="nav-en">EDUCATION</span><span class="nav-jp">学歴</span></a>
         <a class="nav-link" href="#highlights"><span class="nav-no">03</span><span class="nav-en">HIGHLIGHTS</span><span class="nav-jp">主な実績</span></a>
-        <a class="nav-link" href="#history"><span class="nav-no">04</span><span class="nav-en">HISTORY</span><span class="nav-jp">経歴</span></a>
+        <a class="nav-link" href="#history"><span class="nav-no">04</span><span class="nav-en">HISTORY</span><span class="nav-jp">経歴・受賞</span></a>
+        <a class="nav-link" href="#work-experience"><span class="nav-no">05</span><span class="nav-en">WORK EXPERIENCE</span><span class="nav-jp">職歴</span></a>
         <a class="nav-link" href="#works"><span class="nav-no">06</span><span class="nav-en">WORKS</span><span class="nav-jp">制作・研究</span></a>
+        <a class="nav-link" href="#skills"><span class="nav-no">07</span><span class="nav-en">SKILLS</span><span class="nav-jp">スキル</span></a>
         <a class="nav-link" href="#photos"><span class="nav-no">08</span><span class="nav-en">PHOTOS</span><span class="nav-jp">写真</span></a>
         <a class="nav-link" href="#contact"><span class="nav-no">09</span><span class="nav-en">CONTACT</span><span class="nav-jp">連絡先</span></a>
       </nav>
@@ -455,136 +669,341 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
   </div>
 </dialog>
 
-<!-- HISTORY -->
+<!-- ==================================================================
+     EDIT:DIALOG-HISTORY
+     「MORE HISTORY / すべて見る」で開く詳細一覧です。
+
+     項目を1件増やす:
+       <li>活動名</li>
+
+     補足を付ける:
+       <li>活動名<span class="subline">補足・結果</span></li>
+
+     カテゴリを増やす場合は history-group を丸ごとコピーします。
+     ================================================================== -->
+<!-- HISTORY FULL VIEW -->
 <dialog id="history-dialog">
-  <div class="modal-shell">
-    <div class="modal-head"><div><div class="modal-kicker">FULL HISTORY</div><div class="modal-title">HISTORY</div></div><button class="dialog-close" data-close>×</button></div>
-    <div class="modal-body">
-      <div class="history-group"><h3>Awards & Competitions / 受賞・大会</h3><ul><li>RCJ_WEROB26 論文掲載</li><li>数理甲子園予選6位（兵庫県）</li><li>祥雲賞受賞</li><li>ロボットコンテスト入賞</li></ul></div>
-      <div class="history-group"><h3>Research & Presentations / 研究・発表</h3><ul><li>SSH生徒研究発表会2024</li><li>SSH生徒研究発表会2025</li><li>オムニホイールに関する研究</li><li>タイ王国教育長に研究発表</li></ul></div>
-    </div>
+ <div class="modal-shell">
+  <div class="modal-head"><div><div class="modal-kicker">04 / FULL HISTORY</div><div class="modal-title">HISTORY <span style="font:400 12px 'Noto Sans JP',sans-serif;letter-spacing:.14em">経歴・受賞</span></div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div>
+  <div class="modal-body">
+   <p>大会・受賞、研究・発表、展示・講演、メディア、資格まで、これまでの活動をカテゴリ別に掲載します。</p>
+   <div class="history-groups">
+    <section class="history-group">
+      <h3>TOP HISTORY <small>主要実績</small></h3>
+      <ul>
+        <li><strong>RCJ 2026 Vision in Incheon</strong><span class="subline">世界総合7位</span></li>
+        <li><strong>RCJJ 2026 Aichi（ジャパンオープン）SWO</strong><span class="subline">日本1位 / 優秀プレゼンテーション賞</span></li>
+        <li><strong>MOC 2025（微小光学国際会議）</strong><span class="subline">Excellent Poster Award</span></li>
+        <li><strong>PILLAR 2025 さんだチャレンジャーズアワード</strong></li>
+        <li><strong>学生科学賞 県教育長賞</strong></li>
+        <li><strong>RCJJ 2025 Nagoya（ジャパンオープン）SWO</strong><span class="subline">総合2位（国内1位） / CKD賞 / RSJ賞</span></li>
+        <li><strong>RCJ 2024 WSO in Eindhoven</strong><span class="subline">世界総合15位</span></li>
+        <li><strong>RCJJ 2024 Nagoya（ジャパンオープン）WSO</strong><span class="subline">国内2位</span></li>
+      </ul>
+    </section>
+    <section class="history-group">
+      <h3>Awards &amp; Competitions <small>受賞・大会</small></h3>
+      <ul>
+        <li>RCJ_WEROB26　論文掲載</li>
+        <li>数理甲子園予選6位（兵庫県）</li>
+        <li>祥雲賞受賞</li>
+        <li>ロボットコンテスト（もののしくみ研究室）入賞</li>
+        <li>神戸市立小学校理科生活作品展　特選</li>
+        <li>兵庫県幼小中造形教育展　入選</li>
+        <li>神戸っ子アートフェスティバル受賞</li>
+        <li>第6回「明日の学力」診断　全国6位</li>
+        <li>読書感想文入選</li>
+        <li>ビブリオバトル出場</li>
+        <li>百人一首大会出場（神戸市大会）</li>
+      </ul>
+    </section>
+    <section class="history-group">
+      <h3>Research &amp; Presentations <small>研究・発表</small></h3>
+      <ul>
+        <li>SSH生徒研究発表会2024<span class="subline">「タマキビガイの行動研究」</span></li>
+        <li>SSH生徒研究発表会2025<span class="subline">「機械学習を用いた単眼カメラによる距離推定」</span></li>
+        <li>オムニホイールに関する研究</li>
+        <li>タイ王国教育長に研究発表<span class="subline">「サッカーロボットの高精度化」</span></li>
+        <li>地学研究</li>
+      </ul>
+    </section>
+    <section class="history-group">
+      <h3>Exhibitions &amp; Talks <small>展示・講演</small></h3>
+      <ul>
+        <li>生成AIなんでも展示会 出展（第3回～）<span class="subline">加えて運営スタッフとして参加</span></li>
+        <li>共生のひろば（人と自然の博物館）出展</li>
+        <li>価値の手直し展（人と自然の博物館）出展</li>
+        <li>テクノラボKiP #3 にて講演</li>
+        <li>三田サイエンスフェスティバルにて講演</li>
+        <li>中学校での進路講演</li>
+      </ul>
+    </section>
+    <section class="history-group">
+      <h3>Media <small>メディア</small></h3>
+      <ul>
+        <li>神戸新聞に掲載</li>
+        <li>ハニーFM出演</li>
+        <li>サンテレビ部活動中継出演</li>
+      </ul>
+    </section>
+    <section class="history-group">
+      <h3>Qualifications <small>資格</small></h3>
+      <ul><li>アマチュア無線技士4級</li></ul>
+    </section>
+   </div>
   </div>
+ </div>
 </dialog>
 
-<!-- WORKS DETAIL -->
-<dialog id="work-robotics"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">ROBOTICS / HARDWARE</div><div class="modal-title">Robotics Project</div></div><button class="dialog-close" data-close>×</button></div><div class="modal-body"><p>RoboCup Juniorを中心に、競技ロボットの機体設計・製作・開発に関する内容を掲載します。</p><div class="detail-media-grid"><figure><img src="./portfolio_assets_v17/works_robotics_main.webp" alt=""></figure><figure><img src="./portfolio_assets_v17/works_robotics_detail.webp" alt=""></figure></div><div class="detail-meta"><span>ROBOTICS</span><span>HARDWARE</span></div></div></div></dialog>
+<!-- ==================================================================
+     EDIT:DIALOG-WORKS
+     WORKS 4枚の「詳細を見る」で開く本文です。
+     上の data-dialog と各 dialog の id は必ず同じ名前にしてください。
+     写真・資料・リンクを将来ここへ追加できます。
+     ================================================================== -->
+<!-- WORK DETAIL DIALOGS -->
+<dialog id="work-robotics"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">ROBOTICS / HARDWARE</div><div class="modal-title">Robotics Project</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>RoboCup Junior（RCJ）／RoboCup Junior Japan（RCJJ）を中心に、競技ロボットの機体設計・製作・開発に関する内容を掲載します。</p><div class="detail-media-grid"><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_robotics_main.webp" data-lightbox-alt="RoboCup競技ロボット" aria-label="RoboCup競技ロボットを拡大表示"><img src="./portfolio_assets_v17/works_robotics_main.webp" alt="RoboCup競技ロボット"></button></figure><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_robotics_detail.webp" data-lightbox-alt="競技ロボットの開発風景" aria-label="競技ロボットの開発風景を拡大表示"><img src="./portfolio_assets_v17/works_robotics_detail.webp" alt="競技ロボットの開発風景"></button></figure></div><!-- EDIT:WORK-ROBOTICS-DESCRIPTION: この中にプロジェクトの背景・担当・工夫などを <p>...</p> で追記してください。 --><div class="project-description"></div><div class="detail-meta"><span>ROBOTICS</span><span>HARDWARE</span></div></div></div></dialog>
+<dialog id="work-ai"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">AI / MACHINE LEARNING</div><div class="modal-title">AI Project</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>Noa.hで取り組んでいるプロジェクトや、これまで「生成AIなんでも展示会」などで制作・出展してきたAI関連の開発内容を掲載します。</p><div class="detail-media-grid"><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_ai_main.webp" data-lightbox-alt="AI・機械学習プロジェクト" aria-label="AI・機械学習プロジェクトを拡大表示"><img src="./portfolio_assets_v17/works_ai_main.webp" alt="AI・機械学習プロジェクト"></button></figure><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_ai_detail.webp" data-lightbox-alt="VR空間のキャラクターとAIチャット画面" aria-label="VR空間のキャラクターとAIチャット画面を拡大表示"><img src="./portfolio_assets_v17/works_ai_detail.webp" alt="VR空間のキャラクターとAIチャット画面"></button></figure></div><!-- EDIT:WORK-AI-DESCRIPTION: この中にプロジェクトの背景・担当・工夫などを <p>...</p> で追記してください。 --><div class="project-description"></div><div class="detail-meta"><span>AI</span><span>MACHINE LEARNING</span><span>LLM</span></div></div></div></dialog>
+<dialog id="work-research"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">RESEARCH</div><div class="modal-title">Research Work</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>これまで取り組んできた研究について、掲載します。</p><div class="detail-media-grid"><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_research_main.webp" data-lightbox-alt="研究発表・受賞" aria-label="研究発表・受賞の写真を拡大表示"><img src="./portfolio_assets_v17/works_research_main.webp" alt="研究発表・受賞"></button></figure><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_research_detail.webp" data-lightbox-alt="研究発表の資料" aria-label="研究発表の資料を拡大表示"><img src="./portfolio_assets_v17/works_research_detail.webp" alt="研究発表の資料"></button></figure></div><!-- EDIT:WORK-RESEARCH-DESCRIPTION: この中に研究の概要・手法・成果などを <p>...</p> で追記してください。 --><div class="project-description"></div><div class="detail-meta"><span>RESEARCH</span><span>PRESENTATION</span></div></div></div></dialog>
+<dialog id="work-other"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">OTHER WORKS</div><div class="modal-title">Other Works</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>講演、展示、受賞活動など、上記3カテゴリに含まれない活動の一部を抜粋して掲載します。</p><div class="detail-media-grid"><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_other_main.webp" data-lightbox-alt="その他の活動" aria-label="その他の活動の写真を拡大表示"><img src="./portfolio_assets_v17/works_other_main.webp" alt="その他の活動"></button></figure><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_other_detail.webp" data-lightbox-alt="活動の様子" aria-label="活動の様子を拡大表示"><img src="./portfolio_assets_v17/works_other_detail.webp" alt="活動の様子"></button></figure></div><!-- EDIT:WORK-OTHER-DESCRIPTION: この中に活動の内容・役割・成果などを <p>...</p> で追記してください。 --><div class="project-description"></div><div class="detail-meta"><span>TALKS</span><span>EXHIBITIONS</span><span>AWARDS</span></div></div></div></dialog>
 
-<dialog id="work-ai"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">AI / MACHINE LEARNING</div><div class="modal-title">AI Project</div></div><button class="dialog-close" data-close>×</button></div><div class="modal-body"><p>Noa.hで取り組んでいるプロジェクトや、生成AI関連の開発内容を掲載します。</p><div class="detail-media-grid"><figure><img src="./portfolio_assets_v17/works_ai_main.webp" alt=""></figure><figure><img src="./portfolio_assets_v17/works_ai_detail.webp" alt=""></figure></div><div class="detail-meta"><span>AI</span><span>LLM</span></div></div></div></dialog>
+<!-- DETAIL IMAGE LIGHTBOX: 詳細モーダル内の写真をクリックすると拡大表示します。 -->
+<dialog id="image-lightbox" class="image-lightbox"><div class="image-lightbox-shell"><img id="image-lightbox-content" alt=""><button type="button" class="image-lightbox-close" data-close aria-label="拡大画像を閉じる">×</button></div></dialog>
 
-<dialog id="work-research"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">RESEARCH</div><div class="modal-title">Research Work</div></div><button class="dialog-close" data-close>×</button></div><div class="modal-body"><p>研究について、論文・ポスター・発表資料などをまとめて掲載します。</p><div class="detail-media-grid"><figure><img src="./portfolio_assets_v17/works_research_main.webp" alt=""></figure><figure><img src="./portfolio_assets_v17/works_research_detail.webp" alt=""></figure></div><div class="detail-meta"><span>RESEARCH</span><span>PRESENTATION</span></div></div></div></dialog>
+<!-- ==================================================================
+     EDIT:DIALOG-PHOTOS
+     「VIEW ALL PHOTOS / すべて見る」で開く写真一覧です。
 
-<dialog id="work-other"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">OTHER WORKS</div><div class="modal-title">Other Works</div></div><button class="dialog-close" data-close>×</button></div><div class="modal-body"><p>講演、展示、受賞活動などから代表的なものを掲載します。</p><div class="detail-media-grid"><figure><img src="./portfolio_assets_v17/works_other_main.webp" alt=""></figure><figure><img src="./portfolio_assets_v17/works_other_detail.webp" alt=""></figure></div><div class="detail-meta"><span>TALKS</span><span>EXHIBITIONS</span></div></div></div></dialog>
+     写真を1枚追加する例:
+       <div class="photo">
+         <img src="./images/photos/event07.webp" alt="活動写真の説明">
+       </div>
 
-<!-- PHOTOS FULL -->
+     .modal-gallery 内では追加した順に自動で並びます。
+     ================================================================== -->
+<!-- PHOTO FULL VIEW -->
 <dialog id="photos-dialog">
   <div class="modal-shell">
-    <div class="modal-head"><div><div class="modal-kicker">PHOTO ARCHIVE</div><div class="modal-title">PHOTOS</div></div><button class="dialog-close" data-close>×</button></div>
+    <div class="modal-head">
+      <div>
+        <div class="modal-kicker">08 / PHOTO ARCHIVE</div>
+        <div class="modal-title">PHOTOS <span style="font:400 12px 'Noto Sans JP',sans-serif;letter-spacing:.14em">写真</span></div>
+      </div>
+      <button type="button" class="dialog-close" data-close aria-label="閉じる">×</button>
+    </div>
     <div class="modal-body">
-      <p>縦長・横長・パノラマに近い写真を混在させています。すべて元比率のまま自動配置されます。</p>
+      <!-- EDIT:DIALOG-PHOTOS-TEXT -->
+      <p>大会、研究発表、展示、制作風景など、一部の活動を写真で紹介します。</p>
+
+      <!-- EDIT:DIALOG-PHOTOS-GALLERY
+           ここもトップと同じ自動レイアウトです。
+           写真追加例:
+             <figure class="photo-item">
+               <img src="./images/photos/event01.webp" alt="活動写真">
+             </figure>
+           任意の縦横比の画像をそのまま追加できます。
+      -->
       <div class="justified-gallery" data-justified-gallery data-row-height="220">
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_01.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_02.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_03.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_04.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_05.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_06.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_07.webp" alt="活動写真"></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_01.webp" data-lightbox-alt="活動写真 1" aria-label="活動写真 1を拡大表示"><img src="./portfolio_assets_v17/photo_01.webp" alt="活動写真 1"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_02.webp" data-lightbox-alt="活動写真 2" aria-label="活動写真 2を拡大表示"><img src="./portfolio_assets_v17/photo_02.webp" alt="活動写真 2"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_03.webp" data-lightbox-alt="活動写真 3" aria-label="活動写真 3を拡大表示"><img src="./portfolio_assets_v17/photo_03.webp" alt="活動写真 3"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_04.webp" data-lightbox-alt="活動写真 4" aria-label="活動写真 4を拡大表示"><img src="./portfolio_assets_v17/photo_04.webp" alt="活動写真 4"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_05.webp" data-lightbox-alt="活動写真 5" aria-label="活動写真 5を拡大表示"><img src="./portfolio_assets_v17/photo_05.webp" alt="活動写真 5"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_06.webp" data-lightbox-alt="活動写真 6" aria-label="活動写真 6を拡大表示"><img src="./portfolio_assets_v17/photo_06.webp" alt="活動写真 6"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_07.webp" data-lightbox-alt="活動写真 7" aria-label="活動写真 7を拡大表示"><img src="./portfolio_assets_v17/photo_07.webp" alt="活動写真 7"></button></figure>
       </div>
     </div>
   </div>
 </dialog>
 
 <script>
-/* PHOTOS: Justified Gallery */
-(() => {
-  const galleries=[...document.querySelectorAll("[data-justified-gallery]")];
+/* ==========================================================================
+   EDIT:JS  クリック操作
+   --------------------------------------------------------------------------
+   通常の文章・写真更新では、ここを編集する必要はありません。
 
-  function ratioOf(item){
-    const img=item.querySelector("img");
-    if(img && img.complete && img.naturalWidth && img.naturalHeight){
-      return img.naturalWidth/img.naturalHeight;
+   data-dialog="history-dialog"
+       ↓
+   <dialog id="history-dialog">
+   のように、同じ名前を使うことでボタンとモーダルが接続されています。
+   ========================================================================== */
+(() => {
+  /* ========================================================================
+     EDIT:JS-PHOTOS  自動写真レイアウト
+     ------------------------------------------------------------------------
+     通常ここを編集する必要はありません。
+
+     仕組み:
+       1. 各<img>の naturalWidth / naturalHeight を取得
+       2. 写真を数枚ずつ1行にまとめる
+       3. その行がギャラリー横幅にぴったり入る高さを算出
+       4. 元画像と同じ縦横比の枠を生成
+       5. ウィンドウ幅変更時にも再計算
+
+     data-row-height="285" を変えると、PCでの写真のおおよその大きさだけ
+     調整できます。写真自体の比率は常に維持されます。
+     ======================================================================== */
+
+  const galleries = [...document.querySelectorAll('[data-justified-gallery]')];
+
+  function getRatio(item){
+    const img = item.querySelector('img');
+    if (img && img.complete && img.naturalWidth && img.naturalHeight){
+      return img.naturalWidth / img.naturalHeight;
     }
-    return 4/3;
+    const fallback = Number(item.dataset.ratio);
+    return Number.isFinite(fallback) && fallback > 0 ? fallback : 4 / 3;
   }
 
-  function layout(gallery){
-    const items=[...gallery.querySelectorAll(".photo-item")];
-    if(!items.length) return;
-    const width=gallery.clientWidth;
-    if(!width) return;
+  function layoutGallery(gallery){
+    const items = [...gallery.querySelectorAll('.photo-item')];
+    if (!items.length) return;
 
-    if(matchMedia("(max-width:640px)").matches){
-      gallery.style.height="";
-      items.forEach(i=>{i.style.left="";i.style.top="";i.style.width="";i.style.height=""});
+    const width = gallery.clientWidth;
+    if (!width) return;
+
+    /* 640px以下はCSS側で自然比率の1列表示にするため、JS配置を解除。 */
+    if (window.matchMedia('(max-width:640px)').matches){
+      gallery.style.height = '';
+      items.forEach(item => {
+        item.style.left = '';
+        item.style.top = '';
+        item.style.width = '';
+        item.style.height = '';
+      });
       return;
     }
 
-    const gap=12;
-    const target=Number(gallery.dataset.rowHeight)||260;
-    const rows=[];
-    let row=[],sum=0;
+    const styles = getComputedStyle(gallery);
+    const gap = parseFloat(styles.getPropertyValue('--gallery-gap')) || 12;
+    const targetRowHeight = Number(gallery.dataset.rowHeight) || 260;
 
-    items.forEach((item,index)=>{
-      const ratio=ratioOf(item);
-      row.push({item,ratio});
-      sum+=ratio;
-      const projected=(width-gap*(row.length-1))/sum;
-      const last=index===items.length-1;
+    const ratios = items.map(getRatio);
+    const rows = [];
+    let row = [];
+    let ratioSum = 0;
 
-      if(projected<=target*1.12 || last){
-        rows.push({entries:row,sum,last});
-        row=[];sum=0;
+    /* 行の推定高さが targetRowHeight 前後になったらその行を確定。 */
+    ratios.forEach((ratio, index) => {
+      row.push({item: items[index], ratio});
+      ratioSum += ratio;
+
+      const projectedHeight = (width - gap * (row.length - 1)) / ratioSum;
+      const isLast = index === ratios.length - 1;
+
+      if (projectedHeight <= targetRowHeight * 1.12 || isLast){
+        rows.push({entries: row, ratioSum, isLast});
+        row = [];
+        ratioSum = 0;
       }
     });
 
-    let y=0;
-    rows.forEach((r,ri)=>{
-      const available=width-gap*(r.entries.length-1);
-      let h=available/r.sum;
-      const fill=!r.last || h<=target*1.12;
-      if(!fill) h=Math.min(target,h);
+    let y = 0;
 
-      let x=0;
-      r.entries.forEach((e,ei)=>{
-        let w=e.ratio*h;
-        if(fill && ei===r.entries.length-1) w=width-x;
-        e.item.style.left=x+"px";
-        e.item.style.top=y+"px";
-        e.item.style.width=w+"px";
-        e.item.style.height=h+"px";
-        x+=w+gap;
+    rows.forEach((rowData, rowIndex) => {
+      const {entries, ratioSum, isLast} = rowData;
+      const availableWidth = width - gap * (entries.length - 1);
+      let rowHeight = availableWidth / ratioSum;
+
+      /*
+       最終行だけ極端に引き伸ばさない。
+       それ以外の行は横幅いっぱいにJustifyします。
+      */
+      const stretchLast = rowHeight <= targetRowHeight * 1.12;
+      const shouldFill = !isLast || stretchLast;
+      if (!shouldFill) rowHeight = Math.min(targetRowHeight, rowHeight);
+
+      let x = 0;
+      entries.forEach((entry, entryIndex) => {
+        let itemWidth = entry.ratio * rowHeight;
+
+        /* 丸め誤差をなくすため、横幅いっぱいの行の最後だけ残り幅を使用。 */
+        if (shouldFill && entryIndex === entries.length - 1){
+          itemWidth = width - x;
+        }
+
+        entry.item.style.left = `${x}px`;
+        entry.item.style.top = `${y}px`;
+        entry.item.style.width = `${Math.max(1, itemWidth)}px`;
+        entry.item.style.height = `${Math.max(1, rowHeight)}px`;
+
+        x += itemWidth + gap;
       });
-      y+=h+(ri<rows.length-1?gap:0);
+
+      y += rowHeight + (rowIndex < rows.length - 1 ? gap : 0);
     });
-    gallery.style.height=Math.ceil(y)+"px";
+
+    gallery.style.height = `${Math.ceil(y)}px`;
   }
 
-  const relayout=()=>galleries.forEach(layout);
-  galleries.forEach(g=>{
-    g.querySelectorAll("img").forEach(img=>{
-      if(!img.complete) img.addEventListener("load",()=>layout(g),{once:true});
-    });
-  });
-  if("ResizeObserver" in window){
-    const ro=new ResizeObserver(entries=>entries.forEach(e=>layout(e.target)));
-    galleries.forEach(g=>ro.observe(g));
+  function relayoutAll(){
+    galleries.forEach(layoutGallery);
   }
-  addEventListener("load",relayout);
-  addEventListener("resize",relayout);
-  relayout();
 
-  /* dialog open/close */
-  document.querySelectorAll("[data-dialog]").forEach(btn=>{
-    btn.addEventListener("click",()=>{
-      const d=document.getElementById(btn.dataset.dialog);
-      if(d){d.showModal();requestAnimationFrame(relayout)}
+  galleries.forEach(gallery => {
+    gallery.querySelectorAll('img').forEach(img => {
+      if (!img.complete) img.addEventListener('load', () => layoutGallery(gallery), {once:true});
     });
   });
-  document.querySelectorAll("[data-close]").forEach(btn=>btn.addEventListener("click",()=>btn.closest("dialog")?.close()));
-  document.querySelectorAll("dialog").forEach(d=>d.addEventListener("click",e=>{if(e.target===d)d.close()}));
-  document.querySelectorAll("#menu-dialog a[href^='#']").forEach(a=>a.addEventListener("click",()=>document.getElementById("menu-dialog")?.close()));
+
+  /* ResizeObserverで親幅が変化した場合も追従。 */
+  const ro = 'ResizeObserver' in window ? new ResizeObserver(entries => {
+    entries.forEach(entry => layoutGallery(entry.target));
+  }) : null;
+  galleries.forEach(gallery => ro?.observe(gallery));
+
+  window.addEventListener('load', relayoutAll);
+  window.addEventListener('resize', relayoutAll);
+  relayoutAll();
+})();
+
+(() => {
+  // ページ内の全 dialog（モーダル）を取得
+  const dialogs = [...document.querySelectorAll('dialog')];
+  const imageLightbox = document.getElementById('image-lightbox');
+  const imageLightboxContent = document.getElementById('image-lightbox-content');
+
+  // 詳細モーダルの写真は、クリックまたはキーボード操作で拡大表示する。
+  document.querySelectorAll('[data-lightbox-src]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      if (!imageLightbox || !imageLightboxContent) return;
+      imageLightboxContent.src = trigger.dataset.lightboxSrc;
+      imageLightboxContent.alt = trigger.dataset.lightboxAlt || trigger.querySelector('img')?.alt || '';
+      if (!imageLightbox.open) imageLightbox.showModal();
+    });
+  });
+
+  // 閉じたときに画像を外し、次の表示時に必要な画像だけ読み込む。
+  imageLightbox?.addEventListener('close', () => {
+    imageLightboxContent?.removeAttribute('src');
+    if (imageLightboxContent) imageLightboxContent.alt = '';
+  });
+
+  // data-dialog 属性を持つボタンをクリックしたら、対応するdialogを開く
+  document.querySelectorAll('[data-dialog]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      const dialog = document.getElementById(trigger.dataset.dialog);
+      if (dialog && !dialog.open) dialog.showModal();
+    });
+  });
+
+  // × ボタンでdialogを閉じる
+  document.querySelectorAll('[data-close]').forEach(btn => {
+    btn.addEventListener('click', () => btn.closest('dialog')?.close());
+  });
+
+  // Clicking the dark backdrop closes a dialog; clicking its content does not.
+  dialogs.forEach(dialog => {
+    dialog.addEventListener('click', e => {
+      if (e.target === dialog) dialog.close();
+    });
+  });
+
+  // Menu navigation closes first, then smooth-scrolls to the target section.
+  document.querySelectorAll('#menu-dialog a[href^="#"]').forEach(link => {
+    link.addEventListener('click', () => document.getElementById('menu-dialog')?.close());
+  });
 })();
 </script>
 
-</body>
-</html>
+</body></html>
