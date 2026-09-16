@@ -203,13 +203,14 @@ section{padding:118px var(--pad)}
 }
 
 /* 実写真は全体を表示。枠自体を写真比率に合わせるため基本的に余白もトリミングも発生しません。 */
-.photo-item>img{
+.photo-item>img,.photo-item>.gallery-media-button>img{
   width:100%;
   height:100%;
   display:block;
   object-fit:contain;
   background:#d0cbc2;
 }
+.gallery-media-button{display:block;width:100%;height:100%;appearance:none;border:0;padding:0;background:transparent;cursor:zoom-in;overflow:hidden}
 
 /* 画像未挿入時の編集用プレースホルダー。 */
 .photo-item:not(:has(>img)):after{
@@ -258,7 +259,7 @@ button{font:inherit;color:inherit}
 .scroll{transition:opacity .18s ease}.scroll:hover{opacity:.55}
 .workshot{appearance:none;border:0;padding:0;text-align:left;color:inherit;cursor:pointer;width:100%;transition:transform .22s ease,filter .22s ease}
 .workshot:hover{transform:translateY(-4px);filter:brightness(.96)}
-.workshot:focus-visible,.more:focus-visible,.photo-button:focus-visible,.contact-card:focus-visible,.menu:focus-visible,.dialog-close:focus-visible,.nav-link:focus-visible{outline:2px solid currentColor;outline-offset:4px}
+.workshot:focus-visible,.more:focus-visible,.photo-button:focus-visible,.contact-card:focus-visible,.menu:focus-visible,.dialog-close:focus-visible,.nav-link:focus-visible,.detail-media-button:focus-visible,.gallery-media-button:focus-visible{outline:2px solid currentColor;outline-offset:4px}
 .caption .detail-label{display:block;margin-top:10px;font:500 8px/1.4 "Noto Sans JP","Yu Gothic",sans-serif;letter-spacing:.18em;opacity:.78}
 .contact-card{transition:background .18s ease}.contact-card:hover{background:rgba(255,255,255,.07)}
 
@@ -272,7 +273,9 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
 .dialog-close{appearance:none;border:1px solid #111;background:transparent;width:44px;height:44px;display:grid;place-items:center;cursor:pointer;font-size:20px;flex:0 0 auto;transition:background .18s,color .18s}.dialog-close:hover{background:#111;color:#fff}
 .modal-body{padding:30px 26px 34px}.modal-body>p{max-width:690px;font-size:13px;line-height:2;color:#5f5a53}
 .detail-meta{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0}.detail-meta span{border:1px solid #b8b1a6;padding:8px 10px;font-size:9px;letter-spacing:.12em}
-.detail-media-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.detail-media-grid figure{margin:0;background:#d0cbc2}.detail-media-grid img{display:block;width:100%;height:auto}
+.detail-media-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:22px 0}.detail-media-grid figure{margin:0;background:#d0cbc2}.detail-media-button{display:block;width:100%;appearance:none;border:0;padding:0;background:transparent;cursor:zoom-in;overflow:hidden}.detail-media-grid img{display:block;width:100%;height:auto;transition:transform .24s ease}.detail-media-button:hover img{transform:scale(1.025)}
+.project-description{max-width:690px;margin:24px 0 22px;font-size:13px;line-height:2;color:#45413c}.project-description:empty{display:none}.project-description p{margin:0}
+.image-lightbox{width:min(1280px,calc(100vw - 32px))}.image-lightbox::backdrop{background:rgba(0,0,0,.88);backdrop-filter:blur(4px)}.image-lightbox-shell{position:relative;display:grid;place-items:center}.image-lightbox img{display:block;max-width:100%;max-height:88svh;object-fit:contain}.image-lightbox-close{position:absolute;top:12px;right:12px;width:44px;height:44px;border:1px solid #fff;background:rgba(17,17,17,.7);color:#fff;font-size:22px;cursor:pointer;display:grid;place-items:center}.image-lightbox-close:hover{background:#fff;color:#111}
 .detail-grid{display:grid;grid-template-columns:150px 1fr;border-top:1px solid var(--line);margin-top:24px}.detail-grid>*{padding:15px 0;border-bottom:1px solid var(--line)}.detail-grid dt{font-size:9px;letter-spacing:.15em;color:var(--muted)}.detail-grid dd{margin:0;font-size:12px;line-height:1.8}
 .history-full{margin-top:12px}.history-full .trow{grid-template-columns:90px 20px 1fr}
 .history-groups{display:grid;gap:34px;margin-top:22px}.history-group{border-top:1px solid var(--line);padding-top:18px}.history-group h3{font:400 25px Georgia,"Noto Serif JP",serif;margin:0 0 16px}.history-group h3 small{font:400 10px "Noto Sans JP",sans-serif;letter-spacing:.13em;color:var(--muted);margin-left:10px}.history-group ul{list-style:none;padding:0;margin:0}.history-group li{padding:10px 0;border-bottom:1px solid rgba(17,17,17,.10);font-size:12px;line-height:1.85}.history-group li strong{font-weight:500}.history-group .subline{display:block;color:#746f67;font-size:11px;margin-top:2px}
@@ -356,11 +359,12 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
     width:100%!important;
     height:auto!important;
   }
-  .photo-item>img{
-    width:100%;
-    height:auto;
-    object-fit:contain;
-  }
+   .photo-item>img,.photo-item>.gallery-media-button>img{
+     width:100%;
+     height:auto;
+     object-fit:contain;
+   }
+   .photo-item>.gallery-media-button{height:auto}
   .photo-item:not(:has(>img)){
     aspect-ratio:var(--placeholder-ratio,4/3);
   }
@@ -542,7 +546,7 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
          写真を追加する場合は、このbutton内のcaptionより前に <img> を追加。 -->
     <button type="button" class="workshot" data-dialog="work-robotics" aria-label="Robotics Project の詳細を見る"><img src="./portfolio_assets_v17/works_robotics_main.webp" alt="RoboCup競技ロボット"><div class="caption"><small>ROBOTICS / HARDWARE</small><h3>Robotics Project</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div></button>
     <!-- EDIT:WORKS-02  AI Project -->
-    <button type="button" class="workshot" data-dialog="work-ai" aria-label="AI Project の詳細を見る"><img src="./portfolio_assets_v17/works_ai_main.webp" alt="AI・機械学習プロジェクト"><div class="caption"><small>AI / MACHINE LEARNING</small><h3>AI Project</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div></button>
+    <button type="button" class="workshot" data-dialog="work-ai" aria-label="AI Project の詳細を見る"><img src="./portfolio_assets_v17/works_ai_detail.webp" alt="VR空間のキャラクターとAIチャット画面"><div class="caption"><small>AI / MACHINE LEARNING</small><h3>AI Project</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div></button>
     <!-- EDIT:WORKS-03  Research Work -->
     <button type="button" class="workshot" data-dialog="work-research" aria-label="Research Work の詳細を見る"><img src="./portfolio_assets_v17/works_research_main.webp" alt="研究発表・受賞"><div class="caption"><small>RESEARCH</small><h3>Research Work</h3><span class="detail-label">VIEW DETAILS / 詳細を見る →</span></div></button>
     <!-- EDIT:WORKS-04  Other Works -->
@@ -615,7 +619,7 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
     </div>
 
     <!-- EDIT:PHOTOS-TEXT  写真セクションの説明文 -->
-    <div class="photo-foot"><p>大会、研究発表、展示、制作風景など、これまでの活動を写真で紹介します。</p><button type="button" class="photo-button" data-dialog="photos-dialog">VIEW ALL PHOTOS / すべて見る →</button></div>
+    <div class="photo-foot"><p>大会、研究発表、展示、制作風景など、一部の活動を写真で紹介します。</p><button type="button" class="photo-button" data-dialog="photos-dialog">VIEW ALL PHOTOS / すべて見る →</button></div>
   </div>
 </section>
 
@@ -728,7 +732,9 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
       <ul>
         <li>生成AIなんでも展示会 出展（第3回～）<span class="subline">加えて運営スタッフとして参加</span></li>
         <li>共生のひろば（人と自然の博物館）出展</li>
+        <li>価値の手直し展（人と自然の博物館）出展</li>
         <li>テクノラボKiP #3 にて講演</li>
+        <li>三田サイエンスフェスティバルにて講演</li>
         <li>中学校での進路講演</li>
       </ul>
     </section>
@@ -756,10 +762,13 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
      写真・資料・リンクを将来ここへ追加できます。
      ================================================================== -->
 <!-- WORK DETAIL DIALOGS -->
-<dialog id="work-robotics"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">ROBOTICS / HARDWARE</div><div class="modal-title">Robotics Project</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>RoboCup Junior（RCJ）／RoboCup Junior Japan（RCJJ）を中心に、競技ロボットの機体設計・製作・開発に関する内容を掲載します。</p><div class="detail-media-grid"><figure><img src="./portfolio_assets_v17/works_robotics_main.webp" alt=""></figure><figure><img src="./portfolio_assets_v17/works_robotics_detail.webp" alt=""></figure></div><div class="detail-meta"><span>ROBOTICS</span><span>HARDWARE</span></div></div></div></dialog>
-<dialog id="work-ai"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">AI / MACHINE LEARNING</div><div class="modal-title">AI Project</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>Noa.hで取り組んでいるプロジェクトや、これまで「生成AIなんでも展示会」などで制作・出展してきたAI関連の開発内容を掲載します。</p><div class="detail-media-grid"><figure><img src="./portfolio_assets_v17/works_ai_main.webp" alt=""></figure><figure><img src="./portfolio_assets_v17/works_ai_detail.webp" alt=""></figure></div><div class="detail-meta"><span>AI</span><span>MACHINE LEARNING</span><span>LLM</span></div></div></div></dialog>
-<dialog id="work-research"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">RESEARCH</div><div class="modal-title">Research Work</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>これまで取り組んできた研究について、論文・ポスター・発表資料などをテーマごとにまとめて掲載します。</p><div class="detail-media-grid"><figure><img src="./portfolio_assets_v17/works_research_main.webp" alt=""></figure><figure><img src="./portfolio_assets_v17/works_research_detail.webp" alt=""></figure></div><div class="detail-meta"><span>RESEARCH</span><span>PRESENTATION</span></div></div></div></dialog>
-<dialog id="work-other"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">OTHER WORKS</div><div class="modal-title">Other Works</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>講演、展示、受賞活動など、上記3カテゴリに含まれない活動の中から代表的なものを抜粋して掲載します。</p><div class="detail-media-grid"><figure><img src="./portfolio_assets_v17/works_other_main.webp" alt=""></figure><figure><img src="./portfolio_assets_v17/works_other_detail.webp" alt=""></figure></div><div class="detail-meta"><span>TALKS</span><span>EXHIBITIONS</span><span>AWARDS</span></div></div></div></dialog>
+<dialog id="work-robotics"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">ROBOTICS / HARDWARE</div><div class="modal-title">Robotics Project</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>RoboCup Junior（RCJ）／RoboCup Junior Japan（RCJJ）を中心に、競技ロボットの機体設計・製作・開発に関する内容を掲載します。</p><div class="detail-media-grid"><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_robotics_main.webp" data-lightbox-alt="RoboCup競技ロボット" aria-label="RoboCup競技ロボットを拡大表示"><img src="./portfolio_assets_v17/works_robotics_main.webp" alt="RoboCup競技ロボット"></button></figure><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_robotics_detail.webp" data-lightbox-alt="競技ロボットの開発風景" aria-label="競技ロボットの開発風景を拡大表示"><img src="./portfolio_assets_v17/works_robotics_detail.webp" alt="競技ロボットの開発風景"></button></figure></div><!-- EDIT:WORK-ROBOTICS-DESCRIPTION: この中にプロジェクトの背景・担当・工夫などを <p>...</p> で追記してください。 --><div class="project-description"></div><div class="detail-meta"><span>ROBOTICS</span><span>HARDWARE</span></div></div></div></dialog>
+<dialog id="work-ai"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">AI / MACHINE LEARNING</div><div class="modal-title">AI Project</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>Noa.hで取り組んでいるプロジェクトや、これまで「生成AIなんでも展示会」などで制作・出展してきたAI関連の開発内容を掲載します。</p><div class="detail-media-grid"><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_ai_main.webp" data-lightbox-alt="AI・機械学習プロジェクト" aria-label="AI・機械学習プロジェクトを拡大表示"><img src="./portfolio_assets_v17/works_ai_main.webp" alt="AI・機械学習プロジェクト"></button></figure><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_ai_detail.webp" data-lightbox-alt="VR空間のキャラクターとAIチャット画面" aria-label="VR空間のキャラクターとAIチャット画面を拡大表示"><img src="./portfolio_assets_v17/works_ai_detail.webp" alt="VR空間のキャラクターとAIチャット画面"></button></figure></div><!-- EDIT:WORK-AI-DESCRIPTION: この中にプロジェクトの背景・担当・工夫などを <p>...</p> で追記してください。 --><div class="project-description"></div><div class="detail-meta"><span>AI</span><span>MACHINE LEARNING</span><span>LLM</span></div></div></div></dialog>
+<dialog id="work-research"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">RESEARCH</div><div class="modal-title">Research Work</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>これまで取り組んできた研究について、掲載します。</p><div class="detail-media-grid"><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_research_main.webp" data-lightbox-alt="研究発表・受賞" aria-label="研究発表・受賞の写真を拡大表示"><img src="./portfolio_assets_v17/works_research_main.webp" alt="研究発表・受賞"></button></figure><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_research_detail.webp" data-lightbox-alt="研究発表の資料" aria-label="研究発表の資料を拡大表示"><img src="./portfolio_assets_v17/works_research_detail.webp" alt="研究発表の資料"></button></figure></div><!-- EDIT:WORK-RESEARCH-DESCRIPTION: この中に研究の概要・手法・成果などを <p>...</p> で追記してください。 --><div class="project-description"></div><div class="detail-meta"><span>RESEARCH</span><span>PRESENTATION</span></div></div></div></dialog>
+<dialog id="work-other"><div class="modal-shell"><div class="modal-head"><div><div class="modal-kicker">OTHER WORKS</div><div class="modal-title">Other Works</div></div><button type="button" class="dialog-close" data-close aria-label="閉じる">×</button></div><div class="modal-body"><p>講演、展示、受賞活動など、上記3カテゴリに含まれない活動の一部を抜粋して掲載します。</p><div class="detail-media-grid"><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_other_main.webp" data-lightbox-alt="その他の活動" aria-label="その他の活動の写真を拡大表示"><img src="./portfolio_assets_v17/works_other_main.webp" alt="その他の活動"></button></figure><figure><button type="button" class="detail-media-button" data-lightbox-src="./portfolio_assets_v17/works_other_detail.webp" data-lightbox-alt="活動の様子" aria-label="活動の様子を拡大表示"><img src="./portfolio_assets_v17/works_other_detail.webp" alt="活動の様子"></button></figure></div><!-- EDIT:WORK-OTHER-DESCRIPTION: この中に活動の内容・役割・成果などを <p>...</p> で追記してください。 --><div class="project-description"></div><div class="detail-meta"><span>TALKS</span><span>EXHIBITIONS</span><span>AWARDS</span></div></div></div></dialog>
+
+<!-- DETAIL IMAGE LIGHTBOX: 詳細モーダル内の写真をクリックすると拡大表示します。 -->
+<dialog id="image-lightbox" class="image-lightbox"><div class="image-lightbox-shell"><img id="image-lightbox-content" alt=""><button type="button" class="image-lightbox-close" data-close aria-label="拡大画像を閉じる">×</button></div></dialog>
 
 <!-- ==================================================================
      EDIT:DIALOG-PHOTOS
@@ -784,7 +793,7 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
     </div>
     <div class="modal-body">
       <!-- EDIT:DIALOG-PHOTOS-TEXT -->
-      <p>大会、研究発表、展示、制作風景など、これまでの活動を写真で紹介します。</p>
+      <p>大会、研究発表、展示、制作風景など、一部の活動を写真で紹介します。</p>
 
       <!-- EDIT:DIALOG-PHOTOS-GALLERY
            ここもトップと同じ自動レイアウトです。
@@ -795,13 +804,13 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
            任意の縦横比の画像をそのまま追加できます。
       -->
       <div class="justified-gallery" data-justified-gallery data-row-height="220">
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_01.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_02.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_03.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_04.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_05.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_06.webp" alt="活動写真"></figure>
-        <figure class="photo-item"><img src="./portfolio_assets_v17/photo_07.webp" alt="活動写真"></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_01.webp" data-lightbox-alt="活動写真 1" aria-label="活動写真 1を拡大表示"><img src="./portfolio_assets_v17/photo_01.webp" alt="活動写真 1"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_02.webp" data-lightbox-alt="活動写真 2" aria-label="活動写真 2を拡大表示"><img src="./portfolio_assets_v17/photo_02.webp" alt="活動写真 2"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_03.webp" data-lightbox-alt="活動写真 3" aria-label="活動写真 3を拡大表示"><img src="./portfolio_assets_v17/photo_03.webp" alt="活動写真 3"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_04.webp" data-lightbox-alt="活動写真 4" aria-label="活動写真 4を拡大表示"><img src="./portfolio_assets_v17/photo_04.webp" alt="活動写真 4"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_05.webp" data-lightbox-alt="活動写真 5" aria-label="活動写真 5を拡大表示"><img src="./portfolio_assets_v17/photo_05.webp" alt="活動写真 5"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_06.webp" data-lightbox-alt="活動写真 6" aria-label="活動写真 6を拡大表示"><img src="./portfolio_assets_v17/photo_06.webp" alt="活動写真 6"></button></figure>
+        <figure class="photo-item"><button type="button" class="gallery-media-button" data-lightbox-src="./portfolio_assets_v17/photo_07.webp" data-lightbox-alt="活動写真 7" aria-label="活動写真 7を拡大表示"><img src="./portfolio_assets_v17/photo_07.webp" alt="活動写真 7"></button></figure>
       </div>
     </div>
   </div>
@@ -951,6 +960,24 @@ dialog::backdrop{background:rgba(0,0,0,.66);backdrop-filter:blur(3px)}
 (() => {
   // ページ内の全 dialog（モーダル）を取得
   const dialogs = [...document.querySelectorAll('dialog')];
+  const imageLightbox = document.getElementById('image-lightbox');
+  const imageLightboxContent = document.getElementById('image-lightbox-content');
+
+  // 詳細モーダルの写真は、クリックまたはキーボード操作で拡大表示する。
+  document.querySelectorAll('[data-lightbox-src]').forEach(trigger => {
+    trigger.addEventListener('click', () => {
+      if (!imageLightbox || !imageLightboxContent) return;
+      imageLightboxContent.src = trigger.dataset.lightboxSrc;
+      imageLightboxContent.alt = trigger.dataset.lightboxAlt || trigger.querySelector('img')?.alt || '';
+      if (!imageLightbox.open) imageLightbox.showModal();
+    });
+  });
+
+  // 閉じたときに画像を外し、次の表示時に必要な画像だけ読み込む。
+  imageLightbox?.addEventListener('close', () => {
+    imageLightboxContent?.removeAttribute('src');
+    if (imageLightboxContent) imageLightboxContent.alt = '';
+  });
 
   // data-dialog 属性を持つボタンをクリックしたら、対応するdialogを開く
   document.querySelectorAll('[data-dialog]').forEach(trigger => {
